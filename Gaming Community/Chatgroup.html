@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direct Messages - Gaming Community</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* Utility enhancements to support the sidebar layouts */
+    .friends-utility-bar {
+      padding: 10px 12px 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .utility-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px;
+      border-radius: 8px;
+      color: #c7d5e0;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .utility-item:hover {
+      background: #233246;
+      color: white;
+    }
+    .utility-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .request-badge {
+      background: #ff4d4d;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+    .category-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 8px;
+    }
+    .add-dm-btn {
+      color: #7f91a7;
+      cursor: pointer;
+      font-size: 12px;
+      transition: color 0.2s;
+    }
+    .add-dm-btn:hover {
+      color: white;
+    }
+    
+    /* Return Home Persistent Container Component */
+    .return-home-container {
+      padding: 8px 12px;
+      border-top: 1px solid #1f2d44;
+      background: #131c2a;
+    }
+    .return-home-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px;
+      background: #233246;
+      color: #ffffff;
+      border: 1px solid #315b82;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .return-home-btn:hover {
+      background: #315b82;
+      border-color: #416c93;
+    }
+    
+    /* Right Sidebar Communities List Framework */
+    .empty-community-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px 10px;
+      border: 1px dashed #233246;
+      border-radius: 12px;
+      background: #101826;
+      margin-bottom: 16px;
+    }
+    .empty-community-text {
+      color: #7f91a7;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .sidebar-join-btn {
+      background: #416c93;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 20px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+      margin-top: auto;
+    }
+    .sidebar-join-btn:hover {
+      background: #315b82;
+    }
+
+    .community-server.active-server-icon {
+      border-radius: 14px;
+      border: 2px solid #4cd137;
+    }
+
+    .sidebar-server-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #182233;
+      border: 1px solid #233246;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .sidebar-server-row:hover, .sidebar-server-row.active-row {
+      border-color: #4cd137;
+      background: #1f2d44;
+    }
+    .sidebar-server-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Poll Interface Styling Extensions */
+    .poll-box-ui {
+      background: #101826;
+      border: 1px solid #233246;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 10px;
+      max-width: 400px;
+    }
+    .poll-option-row {
+      background: #1b2838;
+      border: 1px solid #2a475e;
+      padding: 8px 12px;
+      margin-top: 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+    .poll-option-row:hover {
+      background: #233246;
+      border-color: #416c93;
+    }
+
+    /* =========================================
+       CONTEXTUAL COG DROPDOWN SETTINGS MENU
+    ========================================= */
+    .server-settings-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .server-settings-cog {
+      color: #7f91a7;
+      cursor: pointer;
+      font-size: 16px;
+      transition: color 0.2s;
+    }
+    .server-settings-cog:hover {
+      color: white;
+    }
+    .server-settings-dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 180px;
+      background: #1b2838;
+      border: 1px solid #2a475e;
+      border-radius: 8px;
+      padding: 8px 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      z-index: 1000;
+      display: none;
+    }
+    .server-settings-dropdown.active {
+      display: block;
+    }
+    .dropdown-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      color: #c7d5e0;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .dropdown-opt:hover {
+      background: #233246;
+      color: white;
+    }
+    .dropdown-opt.danger-opt {
+      color: #ff4d4d;
+    }
+    .dropdown-opt.danger-opt:hover {
+      background: rgba(255, 77, 77, 0.1);
+    }
+
+    /* =========================================
+       MODAL SEARCH DIALOG OVERLAYS
+    ========================================= */
+    .community-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(10, 15, 29, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .community-modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .community-modal-box {
+      width: 480px;
+      background: #131c2a;
+      border: 1px solid #233246;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-box-header h3 {
+      color: white;
+      font-size: 18px;
+    }
+    .close-modal-btn {
+      color: #7f91a7;
+      font-size: 18px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .close-modal-btn:hover {
+      color: white;
+    }
+    
+    /* Community Search Input Design inside Modal */
+    .modal-search-wrapper {
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .modal-search-wrapper input {
+      width: 100%;
+      background: #101826;
+      border: 1px solid #233246;
+      padding: 10px 14px 10px 36px;
+      border-radius: 8px;
+      color: white;
+      font-size: 14px;
+      outline: none;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+    }
+    .modal-search-wrapper input:focus {
+      border-color: #416c93;
+    }
+    .modal-search-wrapper i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #7f91a7;
+      font-size: 14px;
+    }
+
+    .modal-list-wrapper {
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+    }
+    .random-community-card {
+      background: #182233;
+      border: 1px solid #233246;
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-info-side {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .card-game-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #4cd137;
+      text-transform: uppercase;
+    }
+    .card-group-name {
+      font-size: 15px;
+      color: white;
+      font-weight: 600;
+    }
+    .card-join-action {
+      background: #315b82;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .card-join-action:hover {
+      background: #416c93;
+    }
+
+    /* Custom Style Extension for the 'No game released' or empty search Notice Box */
+    .no-game-placeholder {
+      text-align: center;
+      color: #7f91a7;
+      padding: 40px 20px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body class="home-body">
+
+<div class="discord-layout">
+
+  <aside class="community-sidebar" id="leftCommunitySidebarContainer">
+    <div class="community-logo active" id="homeLogoBtn" style="cursor: pointer;" title="Direct Messages">
+      <i class="fa-solid fa-house"></i>
+    </div>
+
+    <div id="sidebarActiveGamesList" style="display: contents;">
+      <div class="community-server" id="server-wildrift" onclick="switchToDeveloperSpace('wildrift', 'Riot Games DevSpace')">
+        <img src="images/wildrift.jpg" alt="Wild Rift"><span class="server-tooltip">Wild Rift DevSpace</span>
+      </div>
+      <div class="community-server" id="server-arknights" onclick="switchToDeveloperSpace('arknights', 'Hypergryph Studio HQ')">
+        <img src="images/arknights.jpg" alt="Arknights"><span class="server-tooltip">Hypergryph DevSpace</span>
+      </div>
+      <div class="community-server" id="server-valorant" onclick="switchToDeveloperSpace('valorant', 'Riot Valorant DevTeam')">
+        <img src="images/valorant.png" alt="Valorant"><span class="server-tooltip">DevSpace</span>
+      </div>
+    </div>
+
+    <div class="community-server add-server" id="sidebarPlusBtn" onclick="openNoGameReleasedModal()">
+      <i class="fa-solid fa-plus"></i>
+    </div>
+  </aside>
+
+  <aside class="channel-sidebar" id="dynamicSidebarContainer" style="display: flex; flex-direction: column;">
+    <div style="flex: 1; overflow-y: auto;">
+      <div class="channel-header">
+        <h2 id="sidebarHeaderTitle">Direct Messages</h2>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="channel-search">
+        <input type="text" id="sidebarSearchInput" placeholder="Find or start a conversation">
+      </div>
+
+      <div class="friends-utility-bar" id="defaultFriendsUtility">
+        <div class="utility-item" id="friendRequestsRow">
+          <div class="utility-left">
+            <i class="fa-solid fa-user-clock"></i><span>Friend Requests</span>
+          </div>
+          <span class="request-badge">2</span>
+        </div>
+        <div class="utility-item" id="addFriendRow">
+          <div class="utility-left">
+            <i class="fa-solid fa-user-plus"></i><span>Add Friend</span>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size: 11px; color: #7f91a7;"></i>
+        </div>
+      </div>
+
+      <div class="channel-group" id="sidebarItemsGroup">
+        <div class="category-header-row">
+          <span class="channel-category" id="categoryLabel">DIRECT MESSAGES</span>
+          <i class="fa-solid fa-plus add-dm-btn" id="startNewDmBtn" title="Start a Chat"></i>
+        </div>
+        
+        <div id="dynamicChannelList"></div>
+      </div>
+    </div>
+
+    <div class="return-home-container">
+      <button class="return-home-btn" id="globalReturnBtn" onclick="handleReturnHomeNavigation()">
+        <i class="fa-solid fa-arrow-left"></i> <span id="returnBtnLabel">Return to Homepage</span>
+      </button>
+    </div>
+
+    <div class="channel-user-panel" style="flex-shrink: 0;">
+      <div class="user-panel-avatar" id="currentUserAvatar">U</div>
+      <div class="user-panel-info">
+        <h4 id="currentUsername">Loading...</h4>
+        <span>Online</span>
+      </div>
+      <div class="user-panel-icons">
+        <i class="fa-solid fa-microphone"></i>
+        <i class="fa-solid fa-headphones"></i>
+        <i class="fa-solid fa-gear" style="cursor:pointer;" onclick="window.location.href='homepage.html'"></i>
+      </div>
+    </div>
+  </aside>
+
+  <main class="community-main">
+    <div class="community-topbar">
+      <div class="community-topbar-left">
+        <i class="fa-solid fa-at" id="mainHeaderIcon" style="color: #7f91a7;"></i>
+        <h3 id="mainHeaderTitle">Select Option</h3>
+      </div>
+      
+      <div class="community-topbar-right">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-video"></i>
+        
+        <div class="server-settings-wrapper" id="settingsWrapperNode" style="display: none;">
+          <i class="fa-solid fa-gear server-settings-cog" id="serverSettingsCogBtn" title="Channel Options"></i>
+          <div class="server-settings-dropdown" id="serverSettingsDropdownMenu">
+            <div class="dropdown-opt" onclick="toggleSettingSimulation('Mute')">
+              <i class="fa-regular fa-bell-slash"></i> Mute space
+            </div>
+            <div class="dropdown-opt" onclick="toggleSettingSimulation('Favorite')">
+              <i class="fa-regular fa-star"></i> Add to Favorites
+            </div>
+            <div class="dropdown-opt danger-opt" id="dropdownLeaveServerAction" style="display: none;">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i> Leave Community
+            </div>
+            <div class="dropdown-opt danger-opt" id="dropdownDeleteGameAction" style="display: none;">
+              <i class="fa-solid fa-trash-can"></i> Delete Dev Space
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="community-chat-area" id="chatAreaContainer"></div>
+
+    <div class="community-message-input">
+      <i class="fa-solid fa-plus"></i>
+      <input type="text" id="chatInputField" placeholder="Type a message...">
+      <i class="fa-regular fa-face-smile"></i>
+    </div>
+  </main>
+
+  <aside class="community-members" style="padding: 16px; display: flex; flex-direction: column;">
+    <div class="members-header" style="padding-left:0; margin-bottom: 14px;">JOINED COMMUNITIES</div>
+
+    <div id="rightSidebarServerList" style="flex: 1; overflow-y: auto;"></div>
+
+    <button class="sidebar-join-btn" onclick="openCommunityModal()">
+      <i class="fa-solid fa-compass" style="margin-right: 6px;"></i> Discover & Join
+    </button>
+  </aside>
+
+</div>
+
+<div class="community-modal-overlay" id="joinCommunityModal">
+  <div class="community-modal-box">
+    <div class="modal-box-header">
+      <h3 id="modalBoxMainHeader">Discover Communities</h3>
+      <i class="fa-solid fa-xmark close-modal-btn" id="closeCommunityModalBtn"></i>
+    </div>
+    
+    <div class="modal-search-wrapper" id="modalSearchContainer">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="modalCommunitySearch" placeholder="Search specific or random name...">
+    </div>
+
+    <div class="modal-list-wrapper" id="randomModalListWrapper"></div>
+  </div>
+</div>
+
+<script>
+let globalUser = null;
+let currentActiveView = "dm"; 
+let activeServerKey = null;
+let currentModalContext = "discover"; // Tracks if modal is opened via "+" or "Compass"
+
+let joinedCommunities = JSON.parse(localStorage.getItem('joinedCommunities')) || {};
+let deletedGamesTracker = JSON.parse(localStorage.getItem('deletedGamesTracker')) || {};
+
+const masterGamesProfile = {
+  wildrift: { id: "wildrift", group: "Lux Main Community", devName: "Riot Games DevSpace", img: "images/wildrift.jpg" },
+  arknights: { id: "arknights", group: "ChenNo1 Community", devName: "Hypergryph Studio HQ", img: "images/arknights.jpg" },
+  valorant: { id: "valorant", group: "Radiant Grinders Asia", devName: "Riot Valorant DevTeam", img: "images/valorant.png" }
+};
+
+async function loadChatSessionUser() {
+  try {
+    const response = await fetch('/current-user');
+    globalUser = await response.json();
+    if (!globalUser) {
+      window.location.href = '/index.html';
+      return;
+    }
+    updateUserUI();
+  } catch (error) {
+    console.error("Failed to fetch user session:", error);
+  }
+}
+
+function updateUserUI() {
+  if (!globalUser) return;
+  const displayName = globalUser.fullname || globalUser.username;
+  const initialLetter = globalUser.username.charAt(0).toUpperCase();
+
+  const userPanelAvatar = document.getElementById('currentUserAvatar');
+  const userPanelName = document.getElementById('currentUsername');
+  
+  if (globalUser.profile_picture) {
+    userPanelAvatar.innerHTML = `<img src="${globalUser.profile_picture}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+  } else {
+    userPanelAvatar.innerText = initialLetter;
+  }
+  userPanelName.innerText = displayName;
+
+  if (currentActiveView === "dm") syncMessageOwnerAvatar();
+}
+
+function syncMessageOwnerAvatar() {
+  const msgOwnerAvatar = document.getElementById('msgOwnerAvatar');
+  const msgOwnerName = document.getElementById('msgOwnerName');
+  if (msgOwnerAvatar && msgOwnerName && globalUser) {
+    const displayName = globalUser.fullname || globalUser.username;
+    if (globalUser.profile_picture) {
+      msgOwnerAvatar.innerHTML = `<img src="${globalUser.profile_picture}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+    } else {
+      msgOwnerAvatar.innerText = globalUser.username.charAt(0).toUpperCase();
+    }
+    msgOwnerName.innerText = displayName;
+  }
+}
+
+function synchronizeActiveLeftSidebarIcons() {
+  const container = document.getElementById('sidebarActiveGamesList');
+  container.innerHTML = '';
+
+  Object.keys(masterGamesProfile).forEach(key => {
+    if (deletedGamesTracker[key]) return;
+
+    const game = masterGamesProfile[key];
+    const serverNodeHTML = `
+      <div class="community-server" id="server-${game.id}" onclick="switchToDeveloperSpace('${game.id}', '${game.devName}')">
+        <img src="${game.img}" alt="${game.group}"><span class="server-tooltip">${game.devName}</span>
+      </div>
+    `;
+    container.insertAdjacentHTML('beforeend', serverNodeHTML);
+  });
+}
+
+function handleReturnHomeNavigation() {
+  if (currentActiveView === "dev" || currentActiveView === "community") {
+    switchToDirectMessagesMode();
+  } else {
+    window.location.href = 'homepage.html';
+  }
+}
+
+function switchToDirectMessagesMode() {
+  currentActiveView = "dm";
+  activeServerKey = null;
+  
+  document.querySelectorAll('.community-server').forEach(el => el.classList.remove('active-server-icon'));
+  document.getElementById('homeLogoBtn').classList.add('active');
+  document.getElementById('settingsWrapperNode').style.display = "none";
+  document.getElementById('dropdownLeaveServerAction').style.display = "none";
+  document.getElementById('dropdownDeleteGameAction').style.display = "none"; 
+  document.getElementById('serverSettingsDropdownMenu').classList.remove('active');
+
+  document.getElementById('returnBtnLabel').innerText = "Return to Homepage";
+  document.getElementById('sidebarHeaderTitle').innerText = "Direct Messages";
+  document.getElementById('sidebarSearchInput').placeholder = "Find or start a conversation";
+  document.getElementById('defaultFriendsUtility').style.display = "flex";
+  document.getElementById('categoryLabel').innerText = "DIRECT MESSAGES";
+  document.getElementById('startNewDmBtn').style.display = "inline-block";
+
+  document.getElementById('dynamicChannelList').innerHTML = `
+    <div class="channel-item active" id="dm-chan-chen" onclick="loadConversation('ChenNo1')"><i class="fa-solid fa-user"></i> ChenNo1</div>
+    <div class="channel-item" id="dm-chan-papa" onclick="loadConversation('Rich Papa')"><i class="fa-solid fa-user"></i> Rich Papa</div>
+  `;
+
+  renderRightSidebarServers();
+  loadConversation('ChenNo1');
+}
+
+function switchToDeveloperSpace(gameKey, devGroupName) {
+  currentActiveView = "dev";
+  activeServerKey = gameKey;
+  
+  document.getElementById('homeLogoBtn').classList.remove('active');
+  document.querySelectorAll('.community-server').forEach(el => el.classList.remove('active-server-icon'));
+  
+  const activeDock = document.getElementById(`server-${gameKey}`);
+  if (activeDock) activeDock.classList.add('active-server-icon');
+
+  document.getElementById('returnBtnLabel').innerText = "Return to Chat Home";
+  document.getElementById('settingsWrapperNode').style.display = "inline-block";
+  document.getElementById('dropdownLeaveServerAction').style.display = "none";
+  document.getElementById('dropdownDeleteGameAction').style.display = "flex"; 
+
+  document.getElementById('sidebarHeaderTitle').innerText = devGroupName;
+  document.getElementById('sidebarSearchInput').placeholder = "Search Dev Spaces";
+  document.getElementById('defaultFriendsUtility').style.display = "none";
+  document.getElementById('categoryLabel').innerText = "DEVELOPER CHANNELS";
+  document.getElementById('startNewDmBtn').style.display = "none";
+
+  document.getElementById('dynamicChannelList').innerHTML = `
+    <div class="channel-item active" onclick="loadDevChannel('rules', '${devGroupName}')"><i class="fa-solid fa-gavel"></i> official-rules</div>
+    <div class="channel-item" onclick="loadDevChannel('announcements', '${devGroupName}')"><i class="fa-solid fa-bullhorn"></i> patch-updates</div>
+    <div class="channel-item" onclick="loadDevChannel('worldchat', '${devGroupName}')"><i class="fa-solid fa-earth-americas"></i> world-chat</div>
+    <div class="channel-item" onclick="loadDevChannel('lang-ph', '${devGroupName}')"><i class="fa-solid fa-comments"></i> language-philippines</div>
+    <div class="channel-item" onclick="loadDevChannel('lang-id', '${devGroupName}')"><i class="fa-solid fa-comments"></i> language-indonesia</div>
+    <div class="channel-item" onclick="loadDevChannel('events', '${devGroupName}')"><i class="fa-solid fa-calendar-star"></i> seasonal-events</div>
+    <div class="channel-item" onclick="loadDevChannel('polls', '${devGroupName}')"><i class="fa-solid fa-square-poll-vertical"></i> user-feedback-polls</div>
+    <div class="channel-item" onclick="loadDevChannel('recruitment', '${devGroupName}')" style="border: 1px solid rgba(76,209,55,0.4); margin-top:8px; border-radius:4px;"><i class="fa-solid fa-users-rays" style="color:#4cd137;"></i> group-recruitment</div>
+  `;
+
+  renderRightSidebarServers();
+  loadDevChannel('rules', devGroupName);
+}
+
+function switchToPlayerCommunity(gameKey, communityName) {
+  currentActiveView = "community";
+  activeServerKey = gameKey;
+
+  document.getElementById('homeLogoBtn').classList.remove('active');
+  document.querySelectorAll('.community-server').forEach(el => el.classList.remove('active-server-icon'));
+
+  document.getElementById('returnBtnLabel').innerText = "Return to Chat Home";
+  document.getElementById('settingsWrapperNode').style.display = "inline-block";
+  document.getElementById('dropdownLeaveServerAction').style.display = "flex"; 
+  document.getElementById('dropdownDeleteGameAction').style.display = "none"; 
+
+  document.getElementById('sidebarHeaderTitle').innerText = communityName;
+  document.getElementById('sidebarSearchInput').placeholder = "Search Community";
+  document.getElementById('defaultFriendsUtility').style.display = "none";
+  document.getElementById('categoryLabel').innerText = "PLAYER CHANNELS";
+  document.getElementById('startNewDmBtn').style.display = "none";
+
+  document.getElementById('dynamicChannelList').innerHTML = `
+    <div class="channel-item active" onclick="loadCommunityChannel('general', '${communityName}')"><i class="fa-solid fa-hashtag"></i> general-chat</div>
+    <div class="channel-item" onclick="loadCommunityChannel('lfg', '${communityName}')"><i class="fa-solid fa-gamepad"></i> looking-for-group</div>
+    <div class="channel-item" onclick="loadCommunityChannel('media', '${communityName}')"><i class="fa-solid fa-photo-film"></i> clips-and-media</div>
+  `;
+
+  renderRightSidebarServers();
+  loadCommunityChannel('general', communityName);
+}
+
+function renderRightSidebarServers() {
+  const serverListWrapper = document.getElementById('rightSidebarServerList');
+  const joinedKeys = Object.keys(joinedCommunities);
+
+  if (joinedKeys.length === 0) {
+    serverListWrapper.innerHTML = `
+      <div class="empty-community-container">
+        <div class="empty-community-text">no join community</div>
+      </div>
+    `;
+    return;
+  }
+
+  serverListWrapper.innerHTML = joinedKeys.map(key => {
+    const isActive = (currentActiveView === "community" && activeServerKey === key) ? "active-row" : "";
+    return `
+      <div class="sidebar-server-row ${isActive}" onclick="switchToPlayerCommunity('${key}', '${joinedCommunities[key]}')">
+        <div class="sidebar-server-meta">
+          <i class="fa-solid fa-users" style="color: #4cd137; font-size:11px;"></i>
+          <span>${joinedCommunities[key]}</span>
+        </div>
+        <i class="fa-solid fa-right-to-bracket" style="font-size:10px; color:#7f91a7;"></i>
+      </div>
+    `;
+  }).join('');
+}
+
+function loadConversation(name) {
+  document.querySelectorAll('#dynamicChannelList .channel-item').forEach(item => item.classList.remove('active'));
+  if(name === 'ChenNo1' && document.getElementById('dm-chan-chen')) document.getElementById('dm-chan-chen').classList.add('active');
+  if(name === 'Rich Papa' && document.getElementById('dm-chan-papa')) document.getElementById('dm-chan-papa').classList.add('active');
+
+  document.getElementById('mainHeaderIcon').className = "fa-solid fa-at";
+  document.getElementById('mainHeaderTitle').innerText = name;
+  document.getElementById('chatInputField').placeholder = `Message ${name}`;
+
+  document.getElementById('chatAreaContainer').innerHTML = `
+    <div class="community-message">
+      <div class="message-avatar">${name.charAt(0)}</div>
+      <div class="message-content">
+        <div class="message-header"><h4>${name}</h4><span>Today at 9:17 PM</span></div>
+        <p>Yeah bro let's queue up! Invite me whenever your app view is configured.</p>
+      </div>
+    </div>
+    <div class="community-message">
+      <div class="message-avatar" id="msgOwnerAvatar">U</div>
+      <div class="message-content">
+        <div class="message-header"><h4 id="msgOwnerName">User</h4><span>Today at 9:19 PM</span></div>
+        <p>G! Just finalizing the community synchronization modules.</p>
+      </div>
+    </div>
+  `;
+  syncMessageOwnerAvatar();
+}
+
+function loadDevChannel(channelKey, devGroupName) {
+  document.querySelectorAll('#dynamicChannelList .channel-item').forEach(item => {
+    item.classList.remove('active');
+    if (item.innerText.includes(channelKey)) item.classList.add('active');
+  });
+
+  const headerIcon = document.getElementById('mainHeaderIcon');
+  const headerTitle = document.getElementById('mainHeaderTitle');
+  const inputField = document.getElementById('chatInputField');
+  const chatArea = document.getElementById('chatAreaContainer');
+
+  inputField.placeholder = `Read-only channel managed by ${devGroupName}`;
+  
+  if (channelKey === 'rules') {
+    headerIcon.className = "fa-solid fa-gavel";
+    headerTitle.innerText = "official-rules";
+    chatArea.innerHTML = `<div class="community-message"><div class="message-avatar" style="background:#ff4d4d">DEV</div><div class="message-content"><div class="message-header"><h4>Verified Representative</h4><span>Official</span></div><p>Welcome to the official developer environment space layout updates.</p></div></div>`;
+  } else if (channelKey === 'announcements') {
+    headerIcon.className = "fa-solid fa-bullhorn";
+    headerTitle.innerText = "patch-updates";
+    chatArea.innerHTML = `<div class="community-message"><div class="message-avatar" style="background:#ff4d4d">DEV</div><div class="message-content"><div class="message-header"><h4>Patch Log Bot</h4><span>Today</span></div><p><strong>Build Update Note:</strong> Network engine optimization modules configured perfectly.</p></div></div>`;
+  } else if (channelKey === 'worldchat') {
+    headerIcon.className = "fa-solid fa-earth-americas";
+    headerTitle.innerText = "world-chat";
+    chatArea.innerHTML = `<div class="community-message"><div class="message-avatar" style="background:#315b82">G</div><div class="message-content"><div class="message-header"><h4>GlobalPlayer_99</h4><span>Just Now</span></div><p>Hello from across the world chat interface ecosystem!</p></div></div>`;
+  } else if (channelKey === 'lang-ph') {
+    headerIcon.className = "fa-solid fa-comments";
+    headerTitle.innerText = "language-philippines";
+    chatArea.innerHTML = `<div class="community-message"><div class="message-avatar" style="background:#4cd137">PH</div><div class="message-content"><div class="message-header"><h4>PinoyGamer</h4><span>5m ago</span></div><p>Magandang araw! Dito sa nag-iisang country language chat para sa mga Pilipino, pwedeng mag-usap tungkol sa laro gamit ang ating wika.</p></div></div>`;
+  } else if (channelKey === 'lang-id') {
+    headerIcon.className = "fa-solid fa-comments";
+    headerTitle.innerText = "language-indonesia";
+    chatArea.innerHTML = `<div class="community-message"><div class="message-avatar" style="background:#e67e22">ID</div><div class="message-content"><div class="message-header"><h4>SobatGaming</h4><span>10m ago</span></div><p>Selamat datang! Ini ruang obrolan khusus komunitas Indonesia untuk diskusi santai menggunakan bahasa Indonesia.</p></div></div>`;
+  } else if (channelKey === 'events') {
+    headerIcon.className = "fa-solid fa-calendar-star";
+    headerTitle.innerText = "seasonal-events";
+    chatArea.innerHTML = `<div class="community-message"><div class="message-avatar" style="background:#ff4d4d">DEV</div><div class="message-content"><div class="message-header"><h4>Event Coordinator</h4></div><p>The Summer Double XP event begins this coming weekend setup loop!</p></div></div>`;
+  } else if (channelKey === 'polls') {
+    headerIcon.className = "fa-solid fa-square-poll-vertical";
+    headerTitle.innerText = "user-feedback-polls";
+    chatArea.innerHTML = `
+      <div class="community-message">
+        <div class="message-avatar" style="background:#ff4d4d">DEV</div>
+        <div class="message-content">
+          <div class="message-header"><h4>Survey Tracker</h4></div>
+          <p>Which localization language patch updates do you want to see implemented next?</p>
+          <div class="poll-box-ui">
+            <div class="poll-option-row" onclick="alert('Logged vote for Country Option A')"><span>Southeast Asian Pack</span><strong>61%</strong></div>
+            <div class="poll-option-row" onclick="alert('Logged vote for Country Option B')"><span>European Pack</span><strong>39%</strong></div>
+          </div>
+        </div>
+      </div>`;
+  } else if (channelKey === 'recruitment') {
+    headerIcon.className = "fa-solid fa-users-rays";
+    headerTitle.innerText = "group-recruitment";
+    chatArea.innerHTML = `<div class="community-message"><div class="message-avatar" style="background:#4cd137"><i class="fa-solid fa-compass"></i></div><div class="message-content"><div class="message-header"><h4>Block Hub</h4></div><p>Find and register permanently into custom player communities inside the side index tree panel!</p></div></div>`;
+  }
+}
+
+function loadCommunityChannel(channelKey, communityName) {
+  document.querySelectorAll('#dynamicChannelList .channel-item').forEach(item => {
+    item.classList.remove('active');
+    if (item.innerText.includes(channelKey)) item.classList.add('active');
+  });
+
+  const headerIcon = document.getElementById('mainHeaderIcon');
+  const headerTitle = document.getElementById('mainHeaderTitle');
+  const inputField = document.getElementById('chatInputField');
+  const chatArea = document.getElementById('chatAreaContainer');
+
+  headerIcon.className = "fa-solid fa-hashtag";
+  inputField.placeholder = `Message #${channelKey}`;
+
+  if (channelKey === 'general') {
+    headerTitle.innerText = "general-chat";
+    chatArea.innerHTML = `<div class="community-message"><div class="message-avatar">P</div><div class="message-content"><div class="message-header"><h4>Community Member</h4><span>Today</span></div><p>Welcome to the player alliance chat group for <strong>${communityName}</strong>! This is permanently retained.</p></div></div>`;
+  } else if (channelKey === 'lfg') {
+    headerTitle.innerText = "looking-for-group";
+    chatArea.innerHTML = `<div class="community-message"><div class="message-avatar">X</div><div class="message-content"><div class="message-header"><h4>PlayerOne</h4></div><p>Need +2 players for ranked matchmaking queues right now!</p></div></div>`;
+  } else if (channelKey === 'media') {
+    headerTitle.innerText = "clips-and-media";
+    chatArea.innerHTML = `<div class="community-message"><div class="message-avatar">M</div><div class="message-content"><div class="message-header"><h4>ClipBot</h4></div><p>[Media File Link Block Loaded: Awesome triple kill sequence shared inside community hub]</p></div></div>`;
+  }
+}
+
+/* =================================================================
+   MODAL RENDER ENGINE & COMPONENT SEARCH CONTROLLERS
+================================================================= */
+const modalOverlay = document.getElementById('joinCommunityModal');
+const listWrapper = document.getElementById('randomModalListWrapper');
+const settingsMenu = document.getElementById('serverSettingsDropdownMenu');
+const modalSearchInput = document.getElementById('modalCommunitySearch');
+
+// Triggers search filtration on keyup input changes
+modalSearchInput.addEventListener('input', () => {
+  renderModalListContent(modalSearchInput.value.trim().toLowerCase());
+});
+
+function openNoGameReleasedModal() {
+  currentModalContext = "plus_sign";
+  document.getElementById('modalBoxMainHeader').innerText = "Add Game Channel";
+  modalSearchInput.value = '';
+  modalSearchInput.placeholder = "Search deleted games...";
+  renderModalListContent();
+  modalOverlay.classList.add('active');
+}
+
+function openCommunityModal() {
+  currentModalContext = "discover";
+  document.getElementById('modalBoxMainHeader').innerText = "Discover Communities";
+  modalSearchInput.value = '';
+  modalSearchInput.placeholder = "Search specific or random name...";
+  renderModalListContent();
+  modalOverlay.classList.add('active');
+}
+
+function closeCommunityModal() { modalOverlay.classList.remove('active'); }
+
+// MASTER CENTRALIZED SEARCH RENDERING ENGINE
+function renderModalListContent(searchQuery = "") {
+  listWrapper.innerHTML = '';
+  let itemsRenderedCount = 0;
+
+  if (currentModalContext === "plus_sign") {
+    // FILTER LOGIC FOR THE PLUS SIGN BUTTON COMPONENT
+    const deletedKeys = Object.keys(masterGamesProfile).filter(key => deletedGamesTracker[key]);
+
+    deletedKeys.forEach(key => {
+      const item = masterGamesProfile[key];
+      // Live query string verification
+      if (searchQuery && !item.devName.toLowerCase().includes(searchQuery)) return;
+
+      itemsRenderedCount++;
+      const cardHTML = `
+        <div class="random-community-card">
+          <div class="card-info-side">
+            <span class="card-game-title" style="color: #e67e22;">Deleted Game Space</span>
+            <div class="card-group-name">${item.devName}</div>
+          </div>
+          <button class="card-join-action" onclick="recoverRelocatedGameIcon('${item.id}')">Add Game</button>
+        </div>
+      `;
+      listWrapper.insertAdjacentHTML('beforeend', cardHTML);
+    });
+
+    if (itemsRenderedCount === 0) {
+      listWrapper.innerHTML = `
+        <div class="no-game-placeholder">
+           <i class="fa-solid fa-circle-info" style="font-size: 26px; margin-bottom: 12px; color: #7f91a7;"></i>
+           <div>${searchQuery ? 'No matching spaces found' : 'No game released yet'}</div>
+        </div>
+      `;
+    }
+
+  } else {
+    // FILTER LOGIC FOR THE DISCOVER AND JOIN COMPASS PANEL
+    Object.keys(masterGamesProfile).forEach(key => {
+      const item = masterGamesProfile[key];
+      const isJoined = joinedCommunities[item.id];
+      
+      // Live query string verification against game identity ID or alliance group name
+      if (searchQuery && !item.group.toLowerCase().includes(searchQuery) && !item.id.toLowerCase().includes(searchQuery)) return;
+
+      itemsRenderedCount++;
+      const btnText = isJoined ? "Joined" : "Join";
+      const btnDisabled = isJoined ? "disabled style='background:#101826; color:#7f91a7; cursor:default;'" : "";
+
+      const cardHTML = `
+        <div class="random-community-card">
+          <div class="card-info-side">
+            <span class="card-game-title">${item.id}</span>
+            <div class="card-group-name">${item.group}</div>
+          </div>
+          <button class="card-join-action" ${btnDisabled} onclick="executeJoinCommunityAction('${item.id}', '${item.group}')">${btnText}</button>
+        </div>
+      `;
+      listWrapper.insertAdjacentHTML('beforeend', cardHTML);
+    });
+
+    if (itemsRenderedCount === 0) {
+      listWrapper.innerHTML = `
+        <div class="no-game-placeholder">
+           <i class="fa-solid fa-magnifying-glass-blur" style="font-size: 26px; margin-bottom: 12px; color: #7f91a7;"></i>
+           <div>No communities found matching your search</div>
+        </div>
+      `;
+    }
+  }
+}
+
+function executeJoinCommunityAction(gameKey, groupName) {
+  joinedCommunities[gameKey] = groupName;
+  localStorage.setItem('joinedCommunities', JSON.stringify(joinedCommunities));
+
+  alert(`Joined community alliance "${groupName}".`);
+  closeCommunityModal();
+  switchToPlayerCommunity(gameKey, groupName);
+}
+
+function recoverRelocatedGameIcon(gameKey) {
+  delete deletedGamesTracker[gameKey];
+  localStorage.setItem('deletedGamesTracker', JSON.stringify(deletedGamesTracker));
+  
+  synchronizeActiveLeftSidebarIcons();
+  alert("The game workspace has been safely returned to your sidebar panel.");
+  closeCommunityModal();
+  switchToDeveloperSpace(gameKey, masterGamesProfile[gameKey].devName);
+}
+
+function leaveServerAction() {
+  if (currentActiveView === "community" && activeServerKey) {
+    delete joinedCommunities[activeServerKey];
+    localStorage.setItem('joinedCommunities', JSON.stringify(joinedCommunities));
+    
+    alert("You left the community channel. It is now available again under the 'Discover & Join' compass window.");
+    switchToDirectMessagesMode();
+  }
+}
+
+function deleteDevSpaceAction() {
+  if (currentActiveView === "dev" && activeServerKey) {
+    const confirmDeletion = confirm("Are you sure you want to delete this Developer Space icon? It will be relocated directly into your Plus (+) sign menu.");
+    if (!confirmDeletion) return;
+
+    deletedGamesTracker[activeServerKey] = true;
+    localStorage.setItem('deletedGamesTracker', JSON.stringify(deletedGamesTracker));
+
+    alert("Developer Workspace asset has been relocated into the Plus (+) Sign panel.");
+    synchronizeActiveLeftSidebarIcons();
+    switchToDirectMessagesMode();
+  }
+}
+
+function toggleSettingSimulation(actionType) {
+  alert(`Adjustment Saved: "${actionType}" rule toggle configured.`);
+  settingsMenu.classList.remove('active');
+}
+
+// Global Event Declarations
+document.getElementById('homeLogoBtn').addEventListener('click', switchToDirectMessagesMode);
+document.getElementById('closeCommunityModalBtn').addEventListener('click', closeCommunityModal);
+modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeCommunityModal(); });
+
+document.getElementById('serverSettingsCogBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  settingsMenu.classList.toggle('active');
+});
+
+document.getElementById('dropdownLeaveServerAction').addEventListener('click', leaveServerAction);
+document.getElementById('dropdownDeleteGameAction').addEventListener('click', deleteDevSpaceAction); 
+document.addEventListener('click', () => { settingsMenu.classList.remove('active'); });
+
+document.getElementById('startNewDmBtn').addEventListener('click', () => {
+  const targetFriend = prompt("Enter friend name:");
+  if (targetFriend && targetFriend.trim() !== "") loadConversation(targetFriend.trim());
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadChatSessionUser();
+  synchronizeActiveLeftSidebarIcons(); 
+  switchToDirectMessagesMode();
+});
+</script>
+
+</body>
+</html>

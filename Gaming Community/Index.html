@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gaming Community</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+ <nav class="navbar">
+  <div class="nav-links">
+    <a href="#" onclick="openModal('customerModal')">Customer Service</a>
+    <a href="#" onclick="openModal('aboutModal')">About Us</a>
+    <a href="#" onclick="openModal('contactModal')" class="btn">Contact Us</a>
+    <a href="login.html" class="btn login">Log In</a>
+  </div>
+</nav>
+
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <!-- OVERLAY -->
+    <div class="overlay"></div>
+
+    <!-- CONTENT -->
+    <div class="hero-content">
+
+      <h1>GAMING COMMUNITY</h1>
+
+      <h2>
+        All-in-one gaming community
+        for play, chat & connect
+      </h2>
+
+      <p>
+        A space where gamers post, react,
+        share strategies, and build communities—
+        whether you're here to compete,
+        learn, or just hang out.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="register.html" class="hero-btn">Get Started</a>
+        <a href="login.html" class="hero-btn secondary">Log In</a>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <div id="modalOverlay" class="modal-overlay" onclick="closeModal()"></div>
+
+<div id="aboutModal" class="modal">
+  <h2>About Us: Trii Idyots</h2>
+  <p><strong>Project:</strong> Gaming Community</p>
+  <p>Our team consists of three dedicated developers:</p>
+  <ul>
+    <li><strong>Rald Aaron Bonus:</strong> Backend Developer</li>
+    <li><strong>Johnreymart M. Montefalcon:</strong> Frontend Developer</li>
+    <li><strong>Rich Iverson J. Papa:</strong> Database & Testing</li>
+  </ul>
+</div>
+
+<div id="contactModal" class="modal">
+  <h2>Contact Us</h2>
+  <p>For inquiries, please reach out to us at:</p>
+  <h3>📞 0999945463</h3>
+</div>
+
+<div id="customerModal" class="modal">
+  <h2>Customer Assistance</h2>
+  <div id="chat-window" style="height: 200px; overflow-y: scroll; border: 1px solid #ccc; padding: 10px;">
+    <p><strong>Bot:</strong> Hello! How can I assist you with your account or gaming issues today?</p>
+  </div>
+  <input type="text" id="chat-input" placeholder="Type your message..." style="width: 100%; margin-top: 10px;">
+</div>
+
+<script>
+function openModal(id) {
+  document.getElementById(id).style.display = 'block';
+  document.getElementById('modalOverlay').style.display = 'block';
+}
+
+function closeModal() {
+  document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+  document.getElementById('modalOverlay').style.display = 'none';
+}
+
+// Simple Chat Logic
+const chatInput = document.getElementById('chat-input');
+chatInput.addEventListener('keypress', function (e) {
+  if (e.key === 'Enter') {
+    const msg = chatInput.value;
+    const chatWindow = document.getElementById('chat-window');
+    chatWindow.innerHTML += `<p><strong>You:</strong> ${msg}</p>`;
+    chatInput.value = '';
+    
+    // Bot Response
+    setTimeout(() => {
+      chatWindow.innerHTML += `<p><strong>Bot:</strong> I have received your message regarding: "${msg}". A member of Trii Idyots will review this soon.</p>`;
+    }, 500);
+  }
+});
+</script>
+
+</body>
+</html>

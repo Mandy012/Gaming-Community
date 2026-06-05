@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaming Tournament Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* Compact Back Button Layout adjustments */
+    .gaming-topbar .top-left {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-home-link {
+      color: inherit; 
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: rgba(35, 50, 70, 0.4);
+      border: 1px solid rgba(42, 71, 94, 0.4);
+      border-radius: 50%;
+      transition: all 0.2s ease;
+    }
+
+    .back-home-link:hover {
+      background: #233246;
+      border-color: #416c93;
+      color: #fff;
+    }
+
+    .back-home-link i {
+      font-size: 11px;
+    }
+
+    /* Interactive layout styles for the dynamic topbar selector */
+    .game-select-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    
+    .game-select-option:hover {
+      background: #1c2535 !important;
+    }
+
+    .game-select-option span {
+      font-size: 13px;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .game-select-option img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    /* Notification Dropdown Panel Box Styles */
+    .notif-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #ff4d4d;
+      color: white;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 10px;
+      line-height: 1;
+      display: none;
+    }
+
+    .notif-dropdown {
+      position: absolute;
+      top: calc(100% + 16px);
+      right: -40px;
+      width: 280px;
+      background: #111622;
+      border: 1px solid #233246;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .notif-dropdown.active {
+      display: flex;
+    }
+
+    .notif-header {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7f91a7;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #233246;
+    }
+
+    .notif-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px;
+      background: #161d2d;
+      border-radius: 6px;
+      border: 1px solid #233246;
+    }
+
+    .notif-item i {
+      color: #4cd137;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .notif-text h5 {
+      margin: 0 0 2px 0;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .notif-text p {
+      margin: 0;
+      color: #89a4c1;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .notif-empty {
+      text-align: center;
+      color: #62758d;
+      font-size: 12px;
+      padding: 20px 0;
+    }
+
+    /* ==================================
+       REGISTRATION POPUP MODAL STYLES
+       ================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(5, 8, 15, 0.85);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-box {
+      background: #111622;
+      border: 1px solid #233246;
+      width: 95%;
+      max-width: 440px;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+      position: relative;
+      animation: modalFadeIn 0.3s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { transform: translateY(15px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: #62758d;
+      cursor: pointer;
+      font-size: 16px;
+      transition: color 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      color: #fff;
+    }
+
+    .modal-box h3 {
+      margin: 0 0 4px 0;
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .modal-box .sub-label {
+      font-size: 12px;
+      color: #89a4c1;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .modal-game-badge {
+      display: inline-block;
+      background: #233246;
+      color: #00d2ff;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .selection-list-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .event-selection-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #161d2d;
+      border: 1px solid #233246;
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .event-selection-label:hover {
+      border-color: #416c93;
+      background: #1a2335;
+    }
+
+    .event-selection-label input[type="radio"]:checked + .event-meta-box h4 {
+      color: #00d2ff;
+    }
+
+    .event-selection-label input[type="radio"] {
+      margin-top: 3px;
+      accent-color: #00d2ff;
+      cursor: pointer;
+    }
+
+    .event-meta-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .event-meta-box h4 {
+      margin: 0;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .event-meta-box p {
+      margin: 0;
+      font-size: 11px;
+      color: #89a4c1;
+    }
+
+    .dev-notice-tag {
+      background: rgba(255, 165, 0, 0.1);
+      border: 1px solid rgba(255, 165, 0, 0.3);
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .dev-notice-tag i {
+      color: #ffa500;
+      font-size: 14px;
+    }
+
+    .dev-notice-tag span {
+      color: #e0a341;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .modal-confirm-btn {
+      width: 100%;
+      background: #00d2ff;
+      color: #0d121d;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .modal-confirm-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Pulsing loading state effects for waiting queue */
+    @keyframes pulseOrange {
+      0% { background-color: #d67d11; opacity: 0.9; }
+      50% { background-color: #e68a19; opacity: 1; }
+      100% { background-color: #d67d11; opacity: 0.9; }
+    }
+
+    /* ==================================
+       ADMIN SYSTEM CHAT BUBBLE STYLES
+       ================================== */
+    .admin-chat-floating-hub {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1500;
+      font-family: inherit;
+    }
+
+    .chat-bubble-trigger {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #00d2ff;
+      color: #0d121d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 210, 255, 0.3);
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .chat-bubble-trigger:hover {
+      transform: scale(1.05);
+    }
+
+    .chat-bubble-notif-dot {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 14px;
+      height: 14px;
+      background: #ff4d4d;
+      border-radius: 50%;
+      border: 2px solid #111622;
+      animation: chatPulse 1.5s infinite;
+      display: none;
+    }
+
+    @keyframes chatPulse {
+      0% { transform: scale(0.9); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(0.9); opacity: 0.8; }
+    }
+
+    .chat-window-box {
+      position: absolute;
+      bottom: 72px;
+      right: 0;
+      width: 340px;
+      height: 440px;
+      background: #111622;
+      border: 1px solid #233246;
+      border-radius: 12px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.6);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalFadeIn 0.25s ease-out;
+    }
+
+    .chat-window-box.open {
+      display: flex;
+    }
+
+    .chat-window-header {
+      background: #161d2d;
+      border-bottom: 1px solid #233246;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-admin-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #233246;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #00d2ff;
+    }
+
+    .chat-admin-avatar i {
+      color: #00d2ff;
+      font-size: 14px;
+    }
+
+    .chat-header-info h4 {
+      margin: 0;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .chat-header-info span {
+      font-size: 11px;
+      color: #4cd137;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chat-header-info span::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: #4cd137;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .chat-messages-body {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-msg {
+      max-width: 85%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .chat-msg.admin-side {
+      background: #161d2d;
+      color: #fff;
+      border: 1px solid #233246;
+      align-self: flex-start;
+      border-top-left-radius: 2px;
+    }
+
+    .chat-msg.user-side {
+      background: #00d2ff;
+      color: #0d121d;
+      font-weight: 500;
+      align-self: flex-end;
+      border-top-right-radius: 2px;
+    }
+
+    .admin-detail-card {
+      background: #1a2436;
+      border: 1px solid #00d2ff;
+      border-radius: 6px;
+      padding: 10px;
+      margin-top: 6px;
+    }
+    
+    .admin-detail-card h5 {
+      margin: 0 0 6px 0;
+      color: #00d2ff;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .admin-detail-card ul {
+      margin: 0;
+      padding-left: 16px;
+      color: #cbd5e1;
+    }
+
+    .admin-detail-card li {
+      margin-bottom: 4px;
+    }
+
+    .lobby-code-badge {
+      display: inline-block;
+      background: #111622;
+      border: 1px dashed #ffa500;
+      color: #ffa500;
+      padding: 4px 8px;
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 4px;
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    /* Cancel Match Option Interactivity Settings */
+    .chat-cancel-action-btn {
+      width: 100%;
+      background: rgba(235, 77, 75, 0.1);
+      border: 1px solid #eb4d4b;
+      color: #ff7675;
+      padding: 8px;
+      border-radius: 4px;
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .chat-cancel-action-btn:hover {
+      background: #eb4d4b;
+      color: #fff;
+    }
+
+    .chat-input-footer {
+      padding: 10px;
+      background: #161d2d;
+      border-top: 1px solid #233246;
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input-footer input {
+      flex: 1;
+      background: #111622;
+      border: 1px solid #233246;
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: #fff;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .chat-input-footer input:focus {
+      border-color: #00d2ff;
+    }
+
+    .chat-send-btn {
+      background: #233246;
+      border: 1px solid rgba(42, 71, 94, 0.4);
+      color: #00d2ff;
+      width: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chat-send-btn:hover {
+      background: #00d2ff;
+      color: #0d121d;
+    }
+  </style>
+</head>
+<body class="gaming-page">
+
+  <div class="gaming-overlay"></div>
+
+  <div class="admin-chat-floating-hub">
+    <div class="chat-bubble-trigger" id="chatBubbleTrigger">
+      <i class="fa-solid fa-comments"></i>
+      <div class="chat-bubble-notif-dot" id="chatNotifDot"></div>
+    </div>
+
+    <div class="chat-window-box" id="chatWindowBox">
+      <div class="chat-window-header">
+        <div class="chat-admin-avatar">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <div class="chat-header-info">
+          <h4>Tournament Support Admin</h4>
+          <span>Online Assistance</span>
+        </div>
+      </div>
+
+      <div class="chat-messages-body" id="chatMessagesBody">
+        <div class="chat-msg admin-side">
+          Hello! Welcome to the Hub. Once you register for an active tournament slot, your official rules and custom lobby invite configurations will be instantly sent directly into this log channel.
+        </div>
+      </div>
+
+      <div class="chat-input-footer">
+        <input type="text" id="chatInputField" placeholder="Type tournament query details...">
+        <button class="chat-send-btn" onclick="sendPlayerChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="registrationModal">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+      
+      <h3>Select Your Event</h3>
+      <span class="sub-label">Choose one tournament option below to enter:</span>
+      <div class="modal-game-badge" id="modalGameTarget">Game Title</div>
+
+      <div class="selection-list-container" id="modalEventSelectionList">
+        </div>
+
+      <div class="dev-notice-tag">
+        <i class="fa-solid fa-laptop-code"></i>
+        <span><strong>Development Phase Mode:</strong> Team registrations are locked. You will be signed up as an <strong>Individual Player</strong>.</span>
+      </div>
+
+      <button class="modal-confirm-btn" onclick="executeRegisterProtocol()">Confirm Individual Entry</button>
+    </div>
+  </div>
+
+  <header class="gaming-topbar">
+    <div class="top-left">
+      <a href="homepage.html" class="back-home-link" title="Return to Homepage">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+    </div>
+
+    <div class="top-center" style="position: relative; cursor: pointer;" id="gameSelectorTrigger">
+      <div class="top-logo" id="activeGameLogo" style="overflow: hidden; width: 34px; height: 34px; border-radius: 50%; background: #233246; display: flex; justify-content: center; align-items: center;">
+        <i class="fa-solid fa-gamepad" style="color: #fff; font-size: 14px;"></i>
+      </div>
+      <span id="activeGameTitle" style="font-weight: 600; font-size: 14px; letter-spacing: 0.5px;">Select Game</span>
+      <i class="fa-solid fa-chevron-down" style="font-size: 10px; margin-left: 4px; color: #89a4c1;"></i>
+
+      <div id="gameDropdownMenu" style="position: absolute; top: calc(100% + 12px); left: 0; width: 200px; background: #111622; border: 1px solid #233246; border-radius: 10px; padding: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); display: none; flex-direction: column; gap: 4px; z-index: 999;">
+        <div class="game-select-option" onclick="changeGameContext('Wild Rift', 'images/wildrift.jpg')">
+          <img src="images/wildrift.jpg" onerror="this.src='https://placehold.co/24x24?text=WR'">
+          <span>Wild Rift</span>
+        </div>
+        <div class="game-select-option" onclick="changeGameContext('Valorant', 'images/valorant.png')">
+          <img src="images/valorant.png" onerror="this.src='https://placehold.co/24x24?text=VAL'">
+          <span>Valorant</span>
+        </div>
+        <div class="game-select-option" onclick="changeGameContext('Arknights', 'images/arknights.jpg')">
+          <img src="images/arknights.jpg" onerror="this.src='https://placehold.co/24x24?text=AK'">
+          <span>Arknights</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="top-right">
+      <div class="register-link" style="cursor: pointer;" id="registerTopbarBtn">
+        <i class="fa-regular fa-square"></i>
+        <span>Register</span>
+      </div>
+
+      <div class="notif-wrapper">
+        <i class="fa-regular fa-bell" id="notifBellBtn" style="cursor: pointer; font-size: 16px;"></i>
+        <div class="notif-badge" id="notifBadge">1</div>
+        
+        <div class="notif-dropdown" id="notifDropdown">
+          <div class="notif-header">Event Alerts</div>
+          <div id="notifListContainer">
+            <div class="notif-empty">No unread scheduling items</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-avatar" id="gamingTopAvatar">
+        <img src="images/default-profile.png" alt="User Avatar" id="avatarImage">
+      </div>
+    </div>
+  </header>
+
+  <main class="gaming-main">
+
+    <section class="gaming-card">
+      <h2>On Live tournament</h2>
+      <p class="gaming-date">Live Tracking</p>
+
+      <div id="liveMatchesContainer">
+        <div style="text-align: center; color: #89a4c1; font-size: 13px; padding: 40px 0;">Select a game above to inspect active tournaments</div>
+      </div>
+
+      <button class="watch-btn" onclick="alert('Launching Live Broadcast Stream Media Player...')">
+        Watch Live
+      </button>
+    </section>
+
+    <section class="gaming-card center-card">
+      <h2>Upcoming Tournament</h2>
+      <p class="gaming-date">Registration Open</p>
+
+      <div class="tournament-pill" id="upcomingTournamentBox" style="margin-bottom: 0;">
+        <h4 id="upcomingTitle">---</h4>
+        <p id="upcomingPool">Prize pool: --</p>
+        <p>Invite Friends or Community</p>
+        <p id="upcomingTime">Time Duration: --</p>
+      </div>
+    </section>
+
+    <section class="gaming-card" id="activeJoinedTournamentCard">
+      <h2>Active Joined Tournament</h2>
+      <p class="gaming-date">Ongoing Status</p>
+
+      <div class="tournament-pill">
+        <h4 id="joinedTitle">No Active Enrollment</h4>
+        <p id="joinedDetails">Use the 'Register' button at the top to enroll.</p>
+      </div>
+
+      <button class="watch-btn" id="joinedStatusBtn" style="background: #1c2e4a; cursor: default;" disabled>
+        Awaiting Selection
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    const tournamentDatabase = {
+      "Wild Rift": {
+        liveTeams: [
+          { name: "Team Demacia", score: 1 },
+          { name: "Noxus Elites", score: 2 }
+        ],
+        events: [
+          { id: 101, title: "5v5 Lux Midlane Cup", prize: "$500", duration: "1hr 57s" },
+          { id: 102, title: "ARAM Community Brawl", prize: "$150", duration: "45m 00s" }
+        ]
+      },
+      "Valorant": {
+        liveTeams: [
+          { name: "Sentinels Clones", score: 11 },
+          { name: "Fnatic Phantom", score: 9 }
+        ],
+        events: [
+          { id: 202, title: "Challengers Split: Bind", prize: "$1,200", duration: "3hr 15m" },
+          { id: 203, title: "Deathmatch Aim Warmup", prize: "$100", duration: "30m 00s" }
+        ]
+      },
+      "Arknights": {
+        liveTeams: [
+          { name: "Rhodes Island", score: 3 },
+          { name: "Reunion Squad", score: 0 }
+        ],
+        events: [
+          { id: 303, title: "Contingency Speedrun", prize: "$300", duration: "45m 12s" },
+          { id: 304, title: "Annihilation Clear Rally", prize: "$200", duration: "1hr 10m" }
+        ]
+      }
+    };
+
+    let currentSelectedGame = null;
+
+    /**
+     * Engine Component: Game Context Mutation Swapper
+     */
+    function changeGameContext(gameName, imageSrc) {
+      currentSelectedGame = gameName;
+      
+      document.getElementById('activeGameTitle').innerText = gameName;
+      document.getElementById('activeGameLogo').innerHTML = `<img src="${imageSrc}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='https://placehold.co/34x34?text=G'">`;
+
+      const gameData = tournamentDatabase[gameName];
+      if (!gameData) return;
+
+      const liveContainer = document.getElementById('liveMatchesContainer');
+      liveContainer.innerHTML = `
+        <div class="match-box">
+          <div class="team-side">
+            <div class="team-circle" style="background: #315b82;"></div>
+            <span>${gameData.liveTeams[0].name}</span>
+          </div>
+          <div class="score-box">
+            <h3>${gameData.liveTeams[0].score}</h3>
+            <span>VS</span>
+            <h3>${gameData.liveTeams[1].score}</h3>
+          </div>
+          <div class="team-side">
+            <div class="team-circle" style="background: #8e3131;"></div>
+            <span>${gameData.liveTeams[1].name}</span>
+          </div>
+        </div>
+      `;
+
+      const defaultPrimaryEvent = gameData.events[0];
+      document.getElementById('upcomingTitle').innerText = defaultPrimaryEvent.title;
+      document.getElementById('upcomingPool').innerText = `Prize pool: ${defaultPrimaryEvent.prize}`;
+      document.getElementById('upcomingTime').innerText = `Time Duration: ${defaultPrimaryEvent.duration}`;
+
+      // Reset Active Joined Card to baseline state
+      resetJoinedTournamentCardUI();
+
+      document.getElementById('notifBadge').style.display = "none";
+      document.getElementById('notifListContainer').innerHTML = `<div class="notif-empty">No unread scheduling items</div>`;
+    }
+
+    function resetJoinedTournamentCardUI() {
+      document.getElementById('activeJoinedTournamentCard').innerHTML = `
+        <h2>Active Joined Tournament</h2>
+        <p class="gaming-date">Ongoing Status</p>
+        <div class="tournament-pill">
+          <h4 id="joinedTitle" style="color: #fff; margin: 0 0 6px 0;">No Active Enrollment</h4>
+          <p id="joinedDetails" style="color: #89a4c1; margin: 0; font-size: 13px;">Use the 'Register' button at the top to enroll.</p>
+        </div>
+        <button class="watch-btn" id="joinedStatusBtn" style="width: 100%; padding: 12px; border: none; border-radius: 6px; font-weight: 700; color: #fff; background: #1c2e4a; cursor: default; margin-top: auto;" disabled>
+          Awaiting Selection
+        </button>
+      `;
+    }
+
+    function openRegistrationWindow() {
+      if (!currentSelectedGame) {
+        alert("Please select a game from the menu bar first.");
+        return;
+      }
+      
+      const gameData = tournamentDatabase[currentSelectedGame];
+      document.getElementById('modalGameTarget').innerText = currentSelectedGame;
+      
+      const listContainer = document.getElementById('modalEventSelectionList');
+      listContainer.innerHTML = ''; 
+
+      gameData.events.forEach((evt, index) => {
+        const isChecked = index === 0 ? 'checked' : ''; 
+        
+        listContainer.innerHTML += `
+          <label class="event-selection-label">
+            <input type="radio" name="tournamentChoiceRadio" value="${evt.id}" data-title="${evt.title}" ${isChecked}>
+            <div class="event-meta-box">
+              <h4>${evt.title}</h4>
+              <p>Prize: ${evt.prize} · Duration: ${evt.duration}</p>
+            </div>
+          </label>
+        `;
+      });
+      
+      document.getElementById('registrationModal').style.display = 'flex';
+    }
+
+    function executeRegisterProtocol() {
+      const checkedOption = document.querySelector('input[name="tournamentChoiceRadio"]:checked');
+      
+      if (!checkedOption) {
+        alert("Please select an event option list item first.");
+        return;
+      }
+
+      const selectedEventId = checkedOption.value;
+      const selectedEventTitle = checkedOption.getAttribute('data-title');
+      
+      document.getElementById('registrationModal').style.display = 'none';
+      joinTournament(selectedEventId, selectedEventTitle);
+    }
+
+    async function loadCurrentUser() {
+      try {
+        const response = await fetch('/current-user');
+        const user = await response.json();
+
+        if (!user) {
+          window.location.href = '/homepage.html';
+          return;
+        }
+        
+        const avatarImageElement = document.getElementById('avatarImage');
+        if (avatarImageElement && user.profile_picture) {
+          avatarImageElement.src = user.profile_picture;
+        }
+      } catch (err) {
+        console.warn("Failed to reach profile context endpoints safely.");
+      }
+    }
+
+    async function joinTournament(id, title) {
+      try {
+        const response = await fetch('/join-tournament', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tournamentId: id, entryMode: "individual" })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          if (data.success) {
+            alert(`Registered Successfully for: ${title}`);
+            updateJoinedUI(id, title);
+            simulateStartNotification(title);
+            triggerAdminAlertChat(title);
+            return;
+          }
+        }
+        updateJoinedUI(id, title);
+        simulateStartNotification(title);
+        triggerAdminAlertChat(title);
+      } catch (err) {
+        updateJoinedUI(id, title);
+        simulateStartNotification(title);
+        triggerAdminAlertChat(title);
+      }
+    }
+
+    function updateJoinedUI(id, title) {
+      const cardContainer = document.getElementById('activeJoinedTournamentCard');
+      
+      cardContainer.innerHTML = `
+        <h2>Active Joined Tournament</h2>
+        <p class="gaming-date">Ongoing Status</p>
+        
+        <div class="tournament-pill" style="background: #161d2d; border: 1px solid #233246; padding: 14px; border-radius: 8px;">
+          <h4 style="color: #fff; font-size: 14px; font-weight: 600; margin: 0 0 8px 0;">${title}</h4>
+          
+          <div style="color: #ffaa3b; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 8px; margin: 6px 0;">
+            <i class="fa-solid fa-spinner fa-spin"></i> 
+            <span>Waiting on the match to start...</span>
+          </div>
+          
+          <span style="font-size: 11px; color: #62758d; display: block; margin-top: 6px;">Registered as Individual (Slot ID: #${id})</span>
+        </div>
+        
+        <button class="watch-btn" id="joinedStatusBtn" style="width: 100%; padding: 12px; border: none; border-radius: 6px; font-weight: 700; color: #fff; cursor: default; margin-top: auto; animation: pulseOrange 2s infinite;">
+          Awaiting Countdown...
+        </button>
+      `;
+    }
+
+    function simulateStartNotification(title) {
+      const badge = document.getElementById('notifBadge');
+      const container = document.getElementById('notifListContainer');
+
+      badge.innerText = "1";
+      badge.style.display = "block";
+
+      container.innerHTML = `
+        <div class="notif-item">
+          <i class="fa-solid fa-circle-play"></i>
+          <div class="notif-text">
+            <h5>Match Event Starting!</h5>
+            <p>Your individual player slot for <strong>${title}</strong> is confirmed. Ready your layout!</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==================================
+       ADMIN CHAT SYSTEM INTERACTIVE LOGIC
+       ================================== */
+    function sendPlayerChatMessage() {
+      const input = document.getElementById('chatInputField');
+      const container = document.getElementById('chatMessagesBody');
+      const messageText = input.value.trim();
+
+      if (messageText === '') return;
+
+      container.innerHTML += `<div class="chat-msg user-side">${messageText}</div>`;
+      input.value = '';
+      container.scrollTop = container.scrollHeight;
+
+      setTimeout(() => {
+        container.innerHTML += `
+          <div class="chat-msg admin-side">
+            Got it. Your verification data has been updated on the match sheet. Get ready in the custom lobby!
+          </div>
+        `;
+        container.scrollTop = container.scrollHeight;
+      }, 1200);
+    }
+
+    function triggerAdminAlertChat(tournamentTitle) {
+      const dot = document.getElementById('chatNotifDot');
+      const container = document.getElementById('chatMessagesBody');
+      
+      dot.style.display = 'block';
+
+      const randomLobbyCode = "LOBBY_" + Math.floor(100000 + Math.random() * 900000);
+
+      container.innerHTML += `
+        <div class="chat-msg admin-side" id="activeMatchInstructionCard" style="border-left: 3px solid #00d2ff; width: 90%;">
+          <strong>[Admin] Match Update:</strong> Registration confirmed for <strong>${tournamentTitle}</strong>! Here are your match details, rules, and connection coordinates:
+          
+          <div class="admin-detail-card">
+            <h5>Official Tournament Rules</h5>
+            <ul>
+              <li>Be present in the custom lobby room at least 5 minutes before countdown.</li>
+              <li>No unsanctioned plugins, companion tools, or scripts.</li>
+              <li>Toxic behavior or premature quits result in an instant match forfeit.</li>
+            </ul>
+            
+            <h5 style="margin-top: 10px;">Lobby Invitation Access Code</h5>
+            <div class="lobby-code-badge">${randomLobbyCode}</div>
+            <p style="font-size: 10px; color: #89a4c1; margin: 4px 0 0 0;">Copy this code string directly into your game client lobby panel to enter.</p>
+            
+            <button class="chat-cancel-action-btn" onclick="executeCancelFromChat('${tournamentTitle}')">
+              <i class="fa-solid fa-rectangle-xmark"></i> Cancel Registration
+            </button>
+          </div>
+        </div>
+      `;
+      
+      container.scrollTop = container.scrollHeight;
+    }
+
+    /**
+     * Action Component: Bypasses stress by instantly canceling entry slots smoothly
+     */
+    function executeCancelFromChat(tournamentTitle) {
+      if (!confirm(`Are you sure you want to cancel your registration for ${tournamentTitle}?`)) {
+        return;
+      }
+
+      // 1. Reset the UI back to standard unregistered state
+      resetJoinedTournamentCardUI();
+
+      // 2. Clear out top center alerts panel logs view
+      document.getElementById('notifBadge').style.display = "none";
+      document.getElementById('notifListContainer').innerHTML = `<div class="notif-empty">No unread scheduling items</div>`;
+
+      // 3. Remove or gray out the old instructions card in chat
+      const oldCard = document.getElementById('activeMatchInstructionCard');
+      if (oldCard) {
+        oldCard.style.opacity = '0.5';
+        // Remove button layout so it can't be clicked twice
+        const cancelBtn = oldCard.querySelector('.chat-cancel-action-btn');
+        if (cancelBtn) cancelBtn.remove();
+      }
+
+      // 4. Print admin confirmation directly inside chat log container
+      const container = document.getElementById('chatMessagesBody');
+      container.innerHTML += `
+        <div class="chat-msg admin-side" style="border-left: 3px solid #eb4d4b;">
+          <strong>[Admin System]:</strong> Your tournament entry for <em>${tournamentTitle}</em> has been successfully <strong>Canceled</strong>. Your slot was returned to the pool without any penalties. You can register for a different slot whenever you're ready!
+        </div>
+      `;
+      container.scrollTop = container.scrollHeight;
+    }
+
+    /**
+     * UI Toggle Events System Assembly
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      loadCurrentUser();
+
+      const trigger = document.getElementById('gameSelectorTrigger');
+      const menu = document.getElementById('gameDropdownMenu');
+      const notifBellBtn = document.getElementById('notifBellBtn');
+      const notifDropdown = document.getElementById('notifDropdown');
+      
+      const registerTopbarBtn = document.getElementById('registerTopbarBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const registrationModal = document.getElementById('registrationModal');
+
+      // Floating Chat Variables
+      const chatBubbleTrigger = document.getElementById('chatBubbleTrigger');
+      const chatWindowBox = document.getElementById('chatWindowBox');
+      const chatNotifDot = document.getElementById('chatNotifDot');
+      const chatInputField = document.getElementById('chatInputField');
+
+      // Chat bubble clicking actions
+      chatBubbleTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        chatWindowBox.classList.toggle('open');
+        chatNotifDot.style.display = 'none'; 
+      });
+
+      chatWindowBox.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+
+      chatInputField.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          sendPlayerChatMessage();
+        }
+      });
+
+      registerTopbarBtn.addEventListener('click', () => {
+        openRegistrationWindow();
+      });
+
+      closeModalBtn.addEventListener('click', () => {
+        registrationModal.style.display = 'none';
+      });
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notifDropdown.classList.remove('active');
+        menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+      });
+
+      notifBellBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        menu.style.display = 'none';
+        notifDropdown.classList.toggle('active');
+        document.getElementById('notifBadge').style.display = "none";
+      });
+
+      document.addEventListener('click', (e) => {
+        menu.style.display = 'none';
+        notifDropdown.classList.remove('active');
+        chatWindowBox.classList.remove('open');
+        
+        if (e.target === registrationModal) {
+          registrationModal.style.display = 'none';
+        }
+      });
+
+      // Initialize default view to Wild Rift state
+      changeGameContext('Wild Rift', 'images/wildrift.jpg');
+    });
+  </script>
+</body>
+</html>

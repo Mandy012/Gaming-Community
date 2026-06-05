@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaming Community Homepage</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* Inline layout additions to support the dropdown systems */
+    .icon-button-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .notification-dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 220px; 
+      background: #1b2838;
+      border: 1px solid #2a475e;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      z-index: 1000;
+      display: none;
+      text-align: center;
+    }
+
+    .notification-dropdown.active {
+      display: block;
+    }
+
+    .notification-dropdown p {
+      margin: 0;
+      color: #c7d5e0;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Long height & medium width messages dashboard dropdown layout */
+    .messages-dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 290px;       /* Medium Width */
+      height: 380px;      /* Long Height */
+      background: #1b2838;
+      border: 1px solid #2a475e;
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      z-index: 1000;
+      display: none; 
+      flex-direction: column;
+    }
+
+    .messages-dropdown.active {
+      display: flex;
+    }
+
+    .dropdown-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #7f91a7;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      margin-top: 6px;
+      border-bottom: 1px solid #233246;
+      padding-bottom: 4px;
+    }
+
+    .dropdown-scrollable-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 2px;
+    }
+
+    /* Interactive List Row Component Item Layouts */
+    .dropdown-data-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #131c2a;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #233246;
+    }
+
+    .data-row-name {
+      font-size: 13px;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .row-actions-wrapper {
+      display: flex;
+      gap: 6px;
+    }
+
+    .row-action-btn {
+      background: #233246;
+      color: #c7d5e0;
+      border: none;
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .row-action-btn.accept-btn { background: #4cd137; color: white; }
+    .row-action-btn.accept-btn:hover { background: #44bd32; }
+    .row-action-btn.danger-btn { background: rgba(255, 77, 77, 0.2); color: #ff4d4d; }
+    .row-action-btn.danger-btn:hover { background: #ff4d4d; color: white; }
+
+    .dropdown-footer-actions {
+      padding-top: 10px;
+      border-top: 1px solid #2a475e;
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .messages-dropdown .dropdown-friend-btn {
+      flex: 1;
+      background: #416c93; 
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      text-align: center;
+    }
+
+    .messages-dropdown .dropdown-friend-btn:hover {
+      background: #5686b2;
+    }
+
+    /* ==================================
+       SETTINGS DROPDOWN WINDOW SYSTEM 
+       ================================== */
+    .settings-dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 320px;
+      background: #1b2838;
+      border: 1px solid #2a475e;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      z-index: 1000;
+      display: none;
+    }
+
+    .settings-dropdown.active {
+      display: block;
+    }
+
+    .settings-dropdown h3 {
+      font-size: 15px;
+      margin-top: 18px;
+      margin-bottom: 14px;
+      color: #fff;
+      border-bottom: 1px solid #2a475e;
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .settings-dropdown h3:first-of-type {
+      margin-top: 0;
+    }
+
+    .settings-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .settings-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .settings-row label {
+      font-size: 14px;
+      color: #c7d5e0;
+      cursor: pointer;
+    }
+
+    .settings-subtitle {
+      font-size: 12px;
+      color: #89a4c1;
+      margin-top: -10px;
+      line-height: 1.4;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #233246;
+      transition: .3s;
+      border-radius: 22px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #416c93;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+
+    .settings-select {
+      background: #0d1324;
+      border: 1px solid #315b82;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .settings-action-btn {
+      width: 100%;
+      background: #233246;
+      color: #c7d5e0;
+      border: 1px solid #2a475e;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.2s;
+    }
+
+    .settings-action-btn:hover {
+      background: #315b82;
+      color: white;
+    }
+
+    .danger-btn {
+      background: rgba(255, 77, 77, 0.1);
+      border: 1px solid rgba(255, 77, 77, 0.4);
+      color: #ff4d4d;
+    }
+
+    .danger-btn:hover {
+      background: #ff4d4d;
+      color: white;
+      border-color: #ff4d4d;
+    }
+
+    .no-results-message {
+      background: #1b2838;
+      border: 1px dashed #2a475e;
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      color: #89a4c1;
+      font-size: 15px;
+      margin-top: 20px;
+    }
+    .no-results-message i {
+      font-size: 32px;
+      margin-bottom: 12px;
+      color: #416c93;
+      display: block;
+    }
+
+    .home-joined-server-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #131c2a;
+      border: 1px solid #233246;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .home-joined-server-row:hover {
+      border-color: #416c93;
+      background: #1c293d;
+    }
+  </style>
+</head>
+<body class="home-body">
+
+<div class="container">
+
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="nav-menu">
+        <div class="nav-item active">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </div>
+        <div class="nav-item">
+          <i class="fa-solid fa-fire"></i>
+          <span>Popular</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='gaming.html'" style="cursor: pointer;">
+          <i class="fa-solid fa-gamepad"></i>
+          <span>Gaming Mode</span>
+        </div>
+      </div>
+
+      <div class="indie-section">
+        <h3>Indie Games</h3>
+        <div class="empty-box">
+          No Indie Games Release
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <div class="topbar">
+      <div class="search-box">
+        <input type="text" id="feedSearchInput" placeholder="Search The Game You Desire">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+
+      <div class="top-icons">
+        <a href="post.html" class="icon-button">
+          <i class="fa-solid fa-circle-plus"></i>
+          <span class="tooltip">Create Post</span>
+        </a>
+
+        <div class="icon-button-wrapper">
+          <div class="icon-button" id="notificationBtn">
+            <i class="fa-regular fa-bell"></i>
+            <span class="tooltip">Notifications</span>
+          </div>
+          <div class="notification-dropdown" id="notificationDropdown">
+            <p>No News Today</p>
+          </div>
+        </div>
+
+        <div class="icon-button-wrapper">
+          <div class="icon-button" id="messagesBtn">
+            <i class="fa-solid fa-user-group"></i>
+            <span class="tooltip">Friends & Chat</span>
+          </div>
+          
+          <div class="messages-dropdown" id="messagesDropdown">
+            <div class="dropdown-section-title">Friend Requests</div>
+            <div class="dropdown-scrollable-list" id="dropdownRequestsContainer"></div>
+
+            <div class="dropdown-section-title">Friends List (Click to Chat)</div>
+            <div class="dropdown-scrollable-list" id="dropdownFriendsContainer"></div>
+
+            <div class="dropdown-footer-actions">
+              <button class="dropdown-friend-btn" id="randomAddIncomingBtn">Simulate Request</button>
+              <button class="dropdown-friend-btn" onclick="window.location.href='chatgroup.html'">Open Chat Room</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="icon-button-wrapper">
+          <div class="icon-button" id="settingsBtn">
+            <i class="fa-solid fa-gear"></i>
+            <span class="tooltip">Settings</span>
+          </div>
+          <div class="settings-dropdown" id="settingsDropdown">
+            <h3><i class="fa-solid fa-sliders"></i> App Settings</h3>
+            <div class="settings-group">
+              <div class="settings-row">
+                <label for="setPrivacy">Public Profile</label>
+                <label class="switch">
+                  <input type="checkbox" id="setPrivacy" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <label for="setNotif">Desktop Alerts</label>
+                <label class="switch">
+                  <input type="checkbox" id="setNotif" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <label for="setSound">Sound Effects</label>
+                <label class="switch">
+                  <input type="checkbox" id="setSound">
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <label>Theme Color</label>
+                <select class="settings-select">
+                  <option>Default Blue</option>
+                  <option>Deep Navy</option>
+                  <option>Cyberpunk</option>
+                </select>
+              </div>
+            </div>
+
+            <h3><i class="fa-solid fa-shield-halved"></i> Security & Privacy</h3>
+            <div class="settings-group">
+              <div class="settings-row">
+                <label for="setTwoFactor">Two-Factor Auth (2FA)</label>
+                <label class="switch">
+                  <input type="checkbox" id="setTwoFactor">
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <p class="settings-subtitle">Secure your profile with an extra verification layer code layout.</p>
+              
+              <div class="settings-row" style="margin-top: 4px;">
+                <label>Active Session</label>
+                <span style="font-size: 12px; color: #4cd137; font-weight: 600;"><i class="fa-solid fa-circle" style="font-size: 8px; vertical-align: middle; margin-right: 4px;"></i>Windows PC</span>
+              </div>
+              
+              <button class="settings-action-btn danger-btn" id="logoutDevicesBtn">
+                <span>Log Out All Other Devices</span>
+                <i class="fa-solid fa-arrow-right-from-bracket" style="font-size:12px;"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-avatar" id="topProfileAvatar"></div>
+      </div>
+    </div>
+
+    <div class="profile-dropdown" id="profileDropdown">
+      <div class="dropdown-profile-top">
+        <div class="dropdown-avatar-wrapper" id="dropdownAvatarWrapper">
+          <div class="dropdown-profile-image-container" id="dropdownProfileImageContainer">
+            <img id="dropdownProfileImage" class="dropdown-profile-image" src="images/default-profile.png" alt="Profile">
+          </div>
+          <div class="avatar-overlay">
+            <i class="fa-solid fa-camera"></i>
+            <span>Edit Picture</span>
+          </div>
+          <input type="file" id="profileImageInput" accept="image/*" hidden>
+        </div>
+
+        <div class="dropdown-user-info">
+          <div class="editable-row" style="display: flex; align-items: center; width: 100%;">
+            <div id="fullnameWrapper" style="flex: 1;">
+              <h3 id="profileFullname">Loading...</h3>
+            </div>
+            <button class="edit-btn" id="editFullnameBtn" style="margin-left: 12px;">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+          </div>
+
+          <div class="editable-row" style="display: flex; align-items: center; width: 100%;">
+            <div id="usernameWrapper" style="flex: 1;">
+              <p id="profileUsername">@loading</p>
+            </div>
+            <button class="edit-btn" id="editUsernameBtn" style="margin-left: 12px;">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+          </div>
+
+          <p class="profile-email" id="profileEmail">loading@email.com</p>
+        </div>
+      </div>
+
+      <button class="logout-btn" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Log Out
+      </button>
+    </div>
+
+    <section class="feed-section" id="feedSection">
+      
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-left">
+            <div class="game-icon-wrapper">
+              <img src="images/wildrift.jpg" class="game-icon">
+              <div class="mini-user-avatar">J</div>
+            </div>
+            <div class="post-info">
+              <h3>Wild Rift : Lux Main Community</h3>
+              <span>Johnrey • 1 hour ago</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-ellipsis"></i>
+        </div>
+        <div class="post-content">
+          <h2 class="post-title">Hirap Pag random Adc, kaya Lux supp muna.</h2>
+          <div class="post-image">
+            <img src="images/sample-post.jpg">
+          </div>
+        </div>
+        <div class="post-actions">
+          <span><i class="fa-regular fa-heart"></i> 97</span>
+          <span><i class="fa-regular fa-comment"></i> 11</span>
+          <span><i class="fa-regular fa-bookmark"></i></span>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-left">
+            <div class="game-icon-wrapper">
+              <img src="images/arknights.jpg" class="game-icon">
+              <div class="mini-user-avatar">C</div>
+            </div>
+            <div class="post-info">
+              <h3>Arknights Endfield : ChenNo1 Community</h3>
+              <span>Rich Papa • 5 hours ago</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-ellipsis"></i>
+        </div>
+        <div class="post-content">
+          <p class="simple-post">Should I pull Executor Alter???</p>
+        </div>
+        <div class="post-actions">
+          <span><i class="fa-regular fa-heart"></i> 45</span>
+          <span><i class="fa-regular fa-comment"></i> 6</span>
+          <span><i class="fa-regular fa-bookmark"></i></span>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <aside class="right-sidebar">
+    <div class="right-card" onclick="window.location.href='chatgroup.html'" style="cursor: pointer;">
+      <h3>Events</h3>
+      <div class="event-image">
+        <img src="images/wildriftevent.png">
+      </div>
+    </div>
+
+    <div class="right-card" id="homepageCommunityCardContainer">
+      <h3>Gaming Community</h3>
+      <div class="empty-community">
+        No Available Communities
+      </div>
+      <button class="join-btn" onclick="window.location.href='chatgroup.html'">Join Community</button>
+    </div>
+  </aside>
+
+</div>
+
+<script>
+
+/* =================================================================
+   HISTORY DATA RETENTION MUTATION MANAGEMENT ENGINE (LOCALSTORAGE)
+================================================================= */
+let friendRequestsHistory = JSON.parse(localStorage.getItem('friendRequestsList')) || ["ChenNo1", "Rich Papa"];
+let friendsListHistory = JSON.parse(localStorage.getItem('confirmedFriendsList')) || ["GamerPro_99"];
+const randomGamerPool = ["Viper_X", "ShadowHawk", "BlazeNova", "ChronoTrigger", "ZeroLux", "RadiantGrinder", "FrostByte", "PhantomSupp"];
+
+function saveSocialDatabaseState() {
+  localStorage.setItem('friendRequestsList', JSON.stringify(friendRequestsHistory));
+  localStorage.setItem('confirmedFriendsList', JSON.stringify(friendsListHistory));
+  renderSocialDropdowns();
+}
+
+function renderSocialDropdowns() {
+  const reqContainer = document.getElementById('dropdownRequestsContainer');
+  const friendsContainer = document.getElementById('dropdownFriendsContainer');
+
+  if (friendRequestsHistory.length === 0) {
+    reqContainer.innerHTML = `<div style="font-size:12px; color:#7f91a7; text-align:center; padding:8px;">No pending requests</div>`;
+  } else {
+    reqContainer.innerHTML = friendRequestsHistory.map((name, index) => `
+      <div class="dropdown-data-row">
+        <span class="data-row-name">${name}</span>
+        <div class="row-actions-wrapper">
+          <button class="row-action-btn accept-btn" onclick="acceptIncomingRequest(${index})"><i class="fa-solid fa-check"></i></button>
+          <button class="row-action-btn danger-btn" onclick="declineIncomingRequest(${index})"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  if (friendsListHistory.length === 0) {
+    friendsContainer.innerHTML = `<div style="font-size:12px; color:#7f91a7; text-align:center; padding:8px;">Add friends to start chatting</div>`;
+  } else {
+    // UPDATED FRIENDS ROWS LINK TO DIRECT METADATA ROUTING TO CHATGROUP.HTML ON CLICK
+    friendsContainer.innerHTML = friendsListHistory.map((name, index) => `
+      <div class="dropdown-data-row">
+        <span class="data-row-name" style="cursor:pointer;" onclick="window.location.href='chatgroup.html'">
+          <i class="fa-solid fa-circle" style="color:#4cd137; font-size:7px; margin-right:6px; vertical-align:middle;"></i>${name}
+        </span>
+        <button class="row-action-btn danger-btn" onclick="deleteExistingFriend(${index})"><i class="fa-solid fa-trash-can"></i></button>
+      </div>
+    `).join('');
+  }
+}
+
+function acceptIncomingRequest(index) {
+  const acceptedUser = friendRequestsHistory.splice(index, 1)[0];
+  if (!friendsListHistory.includes(acceptedUser)) {
+    friendsListHistory.push(acceptedUser);
+  }
+  saveSocialDatabaseState();
+}
+
+function declineIncomingRequest(index) {
+  friendRequestsHistory.splice(index, 1);
+  saveSocialDatabaseState();
+}
+
+function deleteExistingFriend(index) {
+  friendsListHistory.splice(index, 1);
+  saveSocialDatabaseState();
+}
+
+document.getElementById('randomAddIncomingBtn').addEventListener('click', () => {
+  const randomName = randomGamerPool[Math.floor(Math.random() * randomGamerPool.length)] + "_" + Math.floor(Math.random() * 100);
+  if (!friendRequestsHistory.includes(randomName) && !friendsListHistory.includes(randomName)) {
+    friendRequestsHistory.push(randomName);
+    saveSocialDatabaseState();
+  }
+});
+
+
+/* =================================================================
+   SYNCHRONIZE COMMUNITIES REFLECTED LIVE FROM CHATGROUP MODULES
+================================================================= */
+function syncJoinedCommunitiesFromChatgroup() {
+  const targetCard = document.getElementById('homepageCommunityCardContainer');
+  const sharedCommunitiesDatabase = JSON.parse(localStorage.getItem('joinedCommunities')) || {};
+  const communityKeys = Object.keys(sharedCommunitiesDatabase);
+
+  if (communityKeys.length === 0) {
+    targetCard.innerHTML = `
+      <h3>Gaming Community</h3>
+      <div class="empty-community">No Available Communities</div>
+      <button class="join-btn" onclick="window.location.href='chatgroup.html'">Join Community</button>
+    `;
+    return;
+  }
+
+  let containerHTML = `<h3>Gaming Community</h3><div style="max-height:180px; overflow-y:auto; margin-bottom:10px; padding-right:2px;">`;
+  
+  communityKeys.forEach(key => {
+    const titleName = sharedCommunitiesDatabase[key];
+    containerHTML += `
+      <div class="home-joined-server-row" onclick="window.location.href='chatgroup.html'">
+        <i class="fa-solid fa-users" style="color: #4cd137; font-size:12px;"></i>
+        <span>${titleName}</span>
+      </div>
+    `;
+  });
+
+  containerHTML += `</div><button class="join-btn" onclick="window.location.href='chatgroup.html'">Manage Channels</button>`;
+  targetCard.innerHTML = containerHTML;
+}
+
+
+/* =========================
+   DYNAMIC RELATIVE TIME ENGINE
+========================= */
+function getRelativeTime(timestamp) {
+  if (!timestamp) return "Just now";
+  if (isNaN(timestamp)) return timestamp;
+
+  const now = Date.now();
+  const difference = now - Number(timestamp);
+
+  const seconds = Math.floor(difference / 1000);
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  const days = Math.floor(hours / 24);
+
+  if (seconds < 60) return "Just now";
+  if (minutes < 60) return `${minutes}m ago`;
+  if (hours < 24) return `${hours}h ago`;
+  return `${days}d ago`;
+}
+
+/* =========================
+   LOAD LOCALSTORAGE FEED POSTS
+========================= */
+const feedSection = document.getElementById("feedSection");
+const storedPosts = JSON.parse(localStorage.getItem("gamingPosts")) || [];
+
+const gameIcons = {
+  "wild rift": "images/wildrift.jpg",
+  "wildrift": "images/wildrift.jpg",
+  "lux main community": "images/wildrift.jpg",
+  "arknights": "images/arknights.jpg",
+  "arknights endfield": "images/arknights.jpg",
+  "chenno1 community": "images/arknights.jpg",
+  "valorant": "images/valorant.png"
+};
+
+function getGameIconPath(gameName, groupName) {
+  const primaryName = (gameName || "").toLowerCase().trim();
+  const secondaryName = (groupName || "").toLowerCase().trim();
+
+  if (gameIcons[primaryName]) return gameIcons[primaryName];
+  if (gameIcons[secondaryName]) return gameIcons[secondaryName];
+
+  return gameName ? "images/default-game.jpg" : "images/default-community.jpg";
+}
+
+for (let i = storedPosts.length - 1; i >= 0; i--) {
+  const post = storedPosts[i];
+  let headerHTML = "";
+  const dynamicIconSrc = getGameIconPath(post.game, post.group);
+  const dynamicTimeStr = getRelativeTime(post.time);
+
+  if (post.representation === "default") {
+    headerHTML = `
+    <div class="post-left">
+      <div class="profile-avatar">${post.userInitial}</div>
+      <div class="post-info">
+        <h3>${post.username}</h3>
+        <span>${dynamicTimeStr}</span>
+      </div>
+    </div>`;
+  } else if (post.representation === "game") {
+    headerHTML = `
+    <div class="post-left">
+      <div class="game-icon-wrapper">
+        <img src="${dynamicIconSrc}" class="game-icon">
+        <div class="mini-user-avatar">${post.userInitial}</div>
+      </div>
+      <div class="post-info">
+        <h3>${post.game}</h3>
+        <span>${post.username} • ${dynamicTimeStr}</span>
+      </div>
+    </div>`;
+  } else if (post.representation === "community") {
+    headerHTML = `
+    <div class="post-left">
+      <div class="game-icon-wrapper">
+        <img src="${dynamicIconSrc}" class="game-icon">
+        <div class="mini-user-avatar">${post.userInitial}</div>
+      </div>
+      <div class="post-info">
+        <h3>${post.group}</h3>
+        <span>${post.username} • ${dynamicTimeStr}</span>
+      </div>
+    </div>`;
+  } else {
+    headerHTML = `
+    <div class="post-left">
+      <div class="game-icon-wrapper">
+        <img src="${dynamicIconSrc}" class="game-icon">
+        <div class="mini-user-avatar">${post.userInitial}</div>
+      </div>
+      <div class="post-info">
+        <h3>${post.game} : ${post.group}</h3>
+        <span>${post.username} • ${dynamicTimeStr}</span>
+      </div>
+    </div>`;
+  }
+
+  const postHTML = `
+  <div class="post-card">
+    <div class="post-header">
+      ${headerHTML}
+      <i class="fa-solid fa-ellipsis"></i>
+    </div>
+    <div class="post-content">
+      <h2 class="post-title">${post.title}</h2>
+      <p class="simple-post">${post.description || ""}</p>
+      ${post.image ? `<div class="post-image"><img src="${post.image}"></div>` : ""}
+    </div>
+    <div class="post-actions">
+      <span><i class="fa-regular fa-heart"></i> 0</span>
+      <span><i class="fa-regular fa-comment"></i> 0</span>
+      <span><i class="fa-regular fa-bookmark"></i></span>
+    </div>
+  </div>`;
+
+  feedSection.insertAdjacentHTML('afterbegin', postHTML);
+}
+
+
+/* =========================
+   LIVE SEARCH SYSTEM ENGINE
+========================= */
+const searchInput = document.getElementById('feedSearchInput');
+
+searchInput.addEventListener('input', function() {
+  const query = this.value.toLowerCase().trim();
+  const postCards = feedSection.querySelectorAll('.post-card');
+  let visibleCount = 0;
+
+  const clearMsg = feedSection.querySelector('.no-results-message');
+  if (clearMsg) clearMsg.remove();
+
+  postCards.forEach(card => {
+    const textContent = card.innerText.toLowerCase();
+    
+    if (textContent.includes(query)) {
+      card.style.display = "block";
+      visibleCount++;
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  if (visibleCount === 0) {
+    const noResultsHTML = `
+      <div class="no-results-message">
+        <i class="fa-solid fa-magnifying-glass-minus"></i>
+        No posts match your search query context layout.
+      </div>`;
+    feedSection.insertAdjacentHTML('beforeend', noResultsHTML);
+  }
+});
+
+
+/* =========================
+   LOAD CURRENT USER SESSION
+========================= */
+const topAvatar = document.getElementById('topProfileAvatar');
+const profileDropdown = document.getElementById('profileDropdown');
+const logoutBtn = document.getElementById('logoutBtn');
+
+async function loadCurrentUser() {
+  try {
+    const response = await fetch('/current-user');
+    const user = await response.json();
+
+    if (!user) {
+      window.location.href = '/index.html';
+      return;
+    }
+
+    localStorage.setItem("currentUser", JSON.stringify(user));
+
+    if (user.profile_picture) {
+      const imgTemplate = `<img src="${user.profile_picture}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+      topAvatar.innerHTML = imgTemplate;
+      
+      const dropdownImgEl = document.getElementById('dropdownProfileImage');
+      if (dropdownImgEl) {
+        dropdownImgEl.src = user.profile_picture;
+      } else {
+        document.getElementById('dropdownProfileImageContainer').innerHTML = `<img id="dropdownProfileImage" class="dropdown-profile-image" src="${user.profile_picture}">`;
+      }
+    } else {
+      const initial = user.username.charAt(0).toUpperCase();
+      topAvatar.innerText = initial;
+      document.getElementById('dropdownProfileImageContainer').innerText = initial;
+    }
+
+    document.getElementById('profileFullname').innerText = user.fullname;
+    document.getElementById('profileUsername').innerText = '@' + user.username;
+    document.getElementById('profileEmail').innerText = user.email;
+
+  } catch (error) {
+    console.error("Error loading profile configuration context:", error);
+  }
+}
+
+loadCurrentUser();
+
+
+/* =========================
+   NAVIGATION DROPDOWN CONTROLS
+========================= */
+const notificationBtn = document.getElementById('notificationBtn');
+const notificationDropdown = document.getElementById('notificationDropdown');
+const messagesBtn = document.getElementById('messagesBtn');
+const messagesDropdown = document.getElementById('messagesDropdown');
+const settingsBtn = document.getElementById('settingsBtn');
+const settingsDropdown = document.getElementById('settingsDropdown');
+const logoutDevicesBtn = document.getElementById('logoutDevicesBtn');
+
+topAvatar.addEventListener('click', (e) => {
+  e.stopPropagation();
+  notificationDropdown.classList.remove('active');
+  messagesDropdown.classList.remove('active');
+  settingsDropdown.classList.remove('active');
+  profileDropdown.classList.toggle('active');
+});
+
+notificationBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  profileDropdown.classList.remove('active');
+  messagesDropdown.classList.remove('active');
+  settingsDropdown.classList.remove('active');
+  notificationDropdown.classList.toggle('active');
+});
+
+messagesBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  profileDropdown.classList.remove('active');
+  notificationDropdown.classList.remove('active');
+  settingsDropdown.classList.remove('active');
+  messagesDropdown.classList.toggle('active');
+});
+
+settingsBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  profileDropdown.classList.remove('active');
+  notificationDropdown.classList.remove('active');
+  messagesDropdown.classList.remove('active');
+  settingsDropdown.classList.toggle('active');
+});
+
+document.addEventListener('click', (e) => {
+  if (!profileDropdown.contains(e.target) && !topAvatar.contains(e.target)) {
+    profileDropdown.classList.remove('active');
+  }
+  if (!notificationDropdown.contains(e.target) && !notificationBtn.contains(e.target)) {
+    notificationDropdown.classList.remove('active');
+  }
+  if (!messagesDropdown.contains(e.target) && !messagesBtn.contains(e.target)) {
+    messagesDropdown.classList.remove('active');
+  }
+  if (!settingsDropdown.contains(e.target) && !settingsBtn.contains(e.target)) {
+    settingsDropdown.classList.remove('active');
+  }
+});
+
+logoutBtn.addEventListener('click', () => {
+  window.location.href = '/logout';
+});
+
+logoutDevicesBtn.addEventListener('click', () => {
+  alert("Successfully terminated all other active sessions across dashboard nodes.");
+});
+
+
+/* =========================
+   PROFILE IMAGE BASE64 UPDATES
+========================= */
+const profileImageInput = document.getElementById('profileImageInput');
+const dropdownAvatarWrapper = document.getElementById('dropdownAvatarWrapper');
+
+dropdownAvatarWrapper.addEventListener('click', (e) => {
+  if (e.target !== profileImageInput) {
+    profileImageInput.click();
+  }
+});
+
+profileImageInput.addEventListener('change', async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = async function () {
+    const base64Image = reader.result;
+
+    try {
+      const response = await fetch('/update-profile', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ profile_picture: base64Image })
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        document.getElementById('dropdownProfileImageContainer').innerHTML = `<img id="dropdownProfileImage" class="dropdown-profile-image" src="${base64Image}">`;
+        topAvatar.innerHTML = `<img src="${base64Image}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+      }
+    } catch (err) {
+      console.error("Failed to commit profile snapshot metadata mutation payload:", err);
+    }
+  };
+  reader.readAsDataURL(file);
+});
+
+
+/* =========================
+   INLINE FIELD EDIT ENGINE
+========================= */
+function enableEditing(wrapperId, elementId, field, buttonId) {
+  const wrapper = document.getElementById(wrapperId);
+  const targetElement = document.getElementById(elementId);
+  const editBtn = document.getElementById(buttonId);
+  
+  if (!targetElement || wrapper.querySelector('input')) return; 
+
+  const oldValue = targetElement.innerText.replace('@', '');
+
+  editBtn.innerHTML = `<i class="fa-solid fa-check" style="color: #4cd137;"></i>`;
+  
+  const newBtn = editBtn.cloneNode(true);
+  editBtn.parentNode.replaceChild(newBtn, editBtn);
+
+  wrapper.innerHTML = `
+    <input id="${field}Input" value="${oldValue}" style="width:100%; padding:6px; border:none; border-radius:8px; background:#2b3d57; color:white; font-size: 14px;">
+  `;
+
+  const inputEl = document.getElementById(`${field}Input`);
+  inputEl.focus();
+
+  newBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    saveEdit(wrapperId, elementId, field, buttonId);
+  });
+}
+
+async function saveEdit(wrapperId, elementId, field, buttonId) {
+  const input = document.getElementById(field + 'Input');
+  if (!input) return;
+  
+  const value = input.value.trim();
+  if (!value) return; 
+
+  const bodyData = {};
+  bodyData[field] = value;
+
+  try {
+    const response = await fetch('/update-profile', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(bodyData)
+    });
+    const result = await response.json();
+
+    if (result.success) {
+      const wrapper = document.getElementById(wrapperId);
+      
+      if (field === 'fullname') {
+        wrapper.innerHTML = `<h3 id="profileFullname">${value}</h3>`;
+      } else if (field === 'username') {
+        wrapper.innerHTML = `<p id="profileUsername">@${value}</p>`;
+        
+        if (!result.user || !result.user.profile_picture) {
+          topAvatar.innerText = value.charAt(0).toUpperCase();
+          const imgContainer = document.getElementById('dropdownProfileImageContainer');
+          if (imgContainer && !imgContainer.querySelector('img')) {
+            imgContainer.innerText = value.charAt(0).toUpperCase();
+          }
+        }
+      }
+
+      const checkBtn = document.getElementById(buttonId);
+      checkBtn.innerHTML = `<i class="fa-solid fa-pen"></i>`;
+      const originalBtn = checkBtn.cloneNode(true);
+      checkBtn.parentNode.replaceChild(originalBtn, checkBtn);
+
+      originalBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        enableEditing(wrapperId, elementId, field, buttonId);
+      });
+    }
+  } catch (err) {
+    console.error("Mutation submission failure state recorded:", err);
+  }
+}
+
+/* INTERFACE INITIAL ASSIGNMENTS ON LOAD */
+document.addEventListener("DOMContentLoaded", () => {
+  renderSocialDropdowns();
+  syncJoinedCommunitiesFromChatgroup();
+});
+
+document.getElementById('editFullnameBtn').addEventListener('click', function handler(e) {
+  e.stopPropagation();
+  enableEditing('fullnameWrapper', 'profileFullname', 'fullname', 'editFullnameBtn');
+});
+
+document.getElementById('editUsernameBtn').addEventListener('click', function handler(e) {
+  e.stopPropagation();
+  enableEditing('usernameWrapper', 'profileUsername', 'username', 'editUsernameBtn');
+});
+
+</script>
+</body>
+</html>

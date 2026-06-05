@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Post</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="post-body">
+
+<div class="post-page-container">
+
+  <aside class="post-sidebar">
+    <div class="sidebar-logo">
+      Create Post
+    </div>
+    <a href="homepage.html" class="back-home">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back To Homepage
+    </a>
+  </aside>
+
+  <main class="post-main">
+    <div class="post-create-box">
+      
+      <div class="post-create-top">
+        <div class="profile-avatar large-avatar" id="creatorAvatarBox">
+          ...
+        </div>
+        <div class="post-user-info">
+          <h3 id="creatorUsernameDisplay">Loading Profile...</h3>
+          <span>Posting publicly</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Post Representation</label>
+        <div class="select-wrapper">
+          <select id="representationMode">
+            <option value="default">Default Post</option>
+            <option value="game">Represent Game</option>
+            <option value="community">Represent Community</option>
+            <option value="both">Represent Game & Community</option>
+          </select>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Select Game</label>
+        <div class="select-wrapper">
+          <select id="gameSelect">
+            <option value="">Select Game</option>
+            <option value="Wild Rift">Wild Rift</option>
+            <option value="Valorant">Valorant</option>
+            <option value="Arknights">Arknights</option>
+          </select>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Select Group</label>
+        <div class="select-wrapper">
+          <select id="groupSelect">
+            <option value="">Select Group</option>
+            <option value="Lux Main Community">Lux Main Community</option>
+            <option value="Valorant PH">Valorant PH</option>
+            <option value="Endfield Community">Endfield Community</option>
+          </select>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <button type="button" class="mini-join-btn">Join Community</button>
+      </div>
+
+      <div class="form-group">
+        <label>Post Title</label>
+        <input type="text" id="postTitle" placeholder="Write your title">
+      </div>
+
+      <div class="form-group">
+        <label>Post Description</label>
+        <textarea id="postDescription" placeholder="What's happening in your gaming world?"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Upload Image</label>
+        <input type="file" id="postImage">
+      </div>
+
+      <button class="publish-btn" onclick="publishPost()">Publish Post</button>
+    </div>
+  </main>
+</div>
+
+<script>
+// Global object to store backend data elements safely
+let activeCurrentUser = {
+  username: "Anonymous Player",
+  profile_picture: null,
+  initial: "P"
+};
+
+/**
+ * Loads current database auth user profiles dynamically upon system initiation
+ */
+async function syncActiveCreatorProfile() {
+  try {
+    const response = await fetch('/current-user');
+    
+    if (response.ok) {
+      const user = await response.json();
+      
+      if (user && user.username) {
+        activeCurrentUser.username = user.username;
+        activeCurrentUser.profile_picture = user.profile_picture || null;
+        activeCurrentUser.initial = user.username.charAt(0).toUpperCase();
+        
+        applyUserDataToUI();
+        return;
+      }
+    }
+    fallbackToGuestSession();
+  } catch (err) {
+    console.warn("Could not target backend endpoints directly. Utilizing local fallbacks instead.");
+    fallbackToGuestSession();
+  }
+}
+
+/**
+ * Reads local tracking elements if backend pipeline is disconnected or missing
+ */
+function fallbackToGuestSession() {
+  // Checks if you store basic user arrays elsewhere in your local configurations
+  const storedUser = JSON.parse(localStorage.getItem("currentUser"));
+  if (storedUser && storedUser.username) {
+    activeCurrentUser.username = storedUser.username;
+    activeCurrentUser.profile_picture = storedUser.profile_picture || null;
+    activeCurrentUser.initial = storedUser.username.charAt(0).toUpperCase();
+  } else {
+    // Ultimate static safety nets so data doesn't break entirely
+    activeCurrentUser.username = "Dlar Aaron Bonus";
+    activeCurrentUser.initial = "R";
+  }
+  applyUserDataToUI();
+}
+
+/**
+ * Updates markup template nodes with true session values safely
+ */
+function applyUserDataToUI() {
+  document.getElementById('creatorUsernameDisplay').innerText = activeCurrentUser.username;
+  
+  const avatarBox = document.getElementById('creatorAvatarBox');
+  if (activeCurrentUser.profile_picture) {
+    avatarBox.innerHTML = `<img src="${activeCurrentUser.profile_picture}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+  } else {
+    avatarBox.innerText = activeCurrentUser.initial;
+  }
+}
+
+/**
+ * Form Submission handling engine setup routine logic
+ */
+function publishPost() {
+  const representation = document.getElementById("representationMode").value;
+  const game = document.getElementById("gameSelect").value;
+  const group = document.getElementById("groupSelect").value;
+  const title = document.getElementById("postTitle").value;
+  const description = document.getElementById("postDescription").value;
+  const imageInput = document.getElementById("postImage");
+
+  if (title.trim() === "" || description.trim() === "") {
+    alert("Please complete the post form.");
+    return;
+  }
+
+  // Uses the verified logged-in user details instead of static text fields!
+  const postData = {
+    representation: representation,
+    game: game,
+    group: group,
+    title: title,
+    description: description,
+    username: activeCurrentUser.username,
+    userAvatar: activeCurrentUser.profile_picture,
+    userInitial: activeCurrentUser.initial,
+    time: "Just now",
+    image: null
+  };
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    postData.image = reader.result;
+    savePost(postData);
+  };
+
+  if (imageInput.files[0]) {
+    reader.readAsDataURL(imageInput.files[0]);
+  } else {
+    savePost(postData);
+  }
+}
+
+function savePost(postData) {
+  let posts = JSON.parse(localStorage.getItem("gamingPosts")) || [];
+  posts.unshift(postData);
+  localStorage.setItem("gamingPosts", JSON.stringify(posts));
+
+  // Redirect to your homepage newsfeed
+  window.location.href = "homepage.html";
+}
+
+// Fire profile resolution processing right at screen launch sequence
+document.addEventListener("DOMContentLoaded", syncActiveCreatorProfile);
+</script>
+
+</body>
+</html>

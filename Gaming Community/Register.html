@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>Register</title>
+
+  <link
+  rel="stylesheet"
+  href="css/style.css">
+
+</head>
+
+<body class="auth-body">
+
+  <div class="auth-container">
+
+    <div class="register-box">
+
+      <h1>Create An Account</h1>
+
+      <form
+      action="/register"
+      method="POST">
+
+        <!-- EMAIL -->
+
+        <label>Email:</label>
+
+        <input
+        type="email"
+        name="email"
+        placeholder="Enter email"
+        required>
+
+        <!-- FULLNAME -->
+
+        <label>Full Name:</label>
+
+        <input
+        type="text"
+        name="fullname"
+        placeholder="Enter full name"
+        required>
+
+        <!-- USERNAME -->
+
+        <label>Username:</label>
+
+        <input
+        type="text"
+        name="username"
+        placeholder="Enter username"
+        required>
+
+        <!-- PASSWORD -->
+
+        <label>Password:</label>
+
+        <input
+        type="password"
+        name="password"
+        placeholder="Enter password"
+        required>
+
+        <!-- GENRE -->
+
+        <div class="genre-box">
+
+          <h3>
+            Select Your Favorite Genres
+          </h3>
+
+          <div class="genre-options">
+
+            <label>
+
+              <input
+              type="checkbox"
+              name="genres"
+              value="Fighting">
+
+              Fighting
+
+            </label>
+
+            <label>
+
+              <input
+              type="checkbox"
+              name="genres"
+              value="MMORPG">
+
+              MMORPG
+
+            </label>
+
+            <label>
+
+              <input
+              type="checkbox"
+              name="genres"
+              value="MOBA 5v5">
+
+              MOBA 5v5
+
+            </label>
+
+            <label>
+
+              <input
+              type="checkbox"
+              name="genres"
+              value="Strategy">
+
+              Strategy
+
+            </label>
+
+          </div>
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <button
+        type="submit"
+        class="auth-btn">
+
+          CREATE ACCOUNT
+
+        </button>
+
+      </form>
+
+      <p class="switch-page">
+
+        Already have an account?
+
+        <a href="login.html">
+
+          Log In
+
+        </a>
+
+      </p>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

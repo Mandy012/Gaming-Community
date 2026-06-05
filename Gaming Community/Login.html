@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-body">
+
+  <div class="auth-container">
+
+    <div class="auth-box">
+
+      <!-- LEFT -->
+      <div class="auth-left">
+
+        <h1>Welcome Your Highness!</h1>
+
+        <p class="subtitle">
+          We glad you've come and lets see what's new.
+        </p>
+
+       <form action="/login" method="POST">
+
+  <label>Username or Email:</label>
+    <input
+  type="text"
+  name="login"
+  placeholder="Enter email or username"
+  required>
+
+  <label>Password:</label>
+  <input 
+    type="password" 
+    name="password"
+    placeholder="Enter password"
+    required
+  >
+
+  <a href="#" class="forgot-password">
+    Forgot your password?
+  </a>
+
+  <button type="submit" class="auth-btn">
+    Log In
+  </button>
+
+</form>
+
+        <p class="switch-page">
+          Need an account?
+          <a href="register.html">Register</a>
+        </p>
+
+      </div>
+
+      <!-- RIGHT -->
+      <div class="auth-right">
+
+        <div class="qr-box">
+            <img src="/images/qr.png" alt="QR Code">
+        </div>
+
+        <h2>Sign In With QR Code</h2>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
